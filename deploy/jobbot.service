@@ -1,0 +1,30 @@
+# systemd unit for the Discord job-alert bot.
+#
+# setup-oracle.sh installs this as /etc/systemd/system/jobbot.service and
+# replaces /home/ubuntu/jobbot and "ubuntu" below with the real project
+# folder and user. To install it by hand, edit those values first.
+
+[Unit]
+Description=Discord job-alert bot
+# Start only once the network is up (the bot makes outbound HTTPS requests).
+Wants=network-online.target
+After=network-online.target
+# Never stop retrying, however often the bot restarts.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/jobbot
+
+# Run the bot from the project's virtual environment.
+# Secrets come from .env in WorkingDirectory (loaded by the bot itself).
+ExecStart=/home/ubuntu/jobbot/.venv/bin/python -m jobbot
+Environment=PYTHONUNBUFFERED=1
+
+# Restart after any exit or crash, waiting 30 seconds between attempts.
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

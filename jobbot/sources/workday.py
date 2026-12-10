@@ -1,0 +1,115 @@
+"""Workday career sites (banks, telecoms, insurers, many large employers).
+
+Search: POST https://{tenant}.{host}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs
+        body {"appliedFacets": {}, "limit": 20, "offset": N, "searchText": "..."}
+Detail: GET  https://{tenant}.{host}.myworkdayjobs.com/wday/cxs/{tenant}/{site}{externalPath}
+
+Quirks:
+  * limit above 20 returns HTTP 400.
+  * "total" is only filled on the first page; later pages report total=0.
+  * The list gives "N Locations" instead of names for multi-location jobs, and a relative
+    "Posted 3 Days Ago" date; enrich() fetches the detail for real locations and date.
+  * Search is fuzzy (searchText "intern" also matches "Internal Audit"), so filtering
+    still happens downstream. Each query costs 1-3 requests.
+
+Config entry: {"name": "RBC", "platform": "workday", "tenant": "rbc", "host": "wd3", "site": "RBCGLOBAL1"}
+Optional "queries": [...] to override QUERIES.
+"""
+
+import re
+from datetime import datetime, timedelta, timezone
+
+from ..models import FetchError, Job, get_json, html_to_text, parse_time
+
+NAME = "workday"
+QUERIES = ["intern", "co-op", "new grad", "graduate", "student", "junior", "entry level", "university"]
+PAGE = 20       # Workday's maximum page size
+MAX_PAGES = 3   # per query; results are relevance-ordered, so later pages are mostly noise
+
+
+def _base(entry):
+    return f"https://{entry['tenant']}.{entry['host']}.myworkdayjobs.com"
+
+
+def _api(entry):
+    return f"{_base(entry)}/wday/cxs/{entry['tenant']}/{entry['site']}"
+
+
+def _posted(text: str | None):
+    """Turn "Posted Today" / "Posted Yesterday" / "Posted 30+ Days Ago" into an approximate datetime."""
+    if not text:
+        return None
+    now = datetime.now(timezone.utc)
+    t = text.lower()
+    if "today" in t:
+        return now
+    if "yesterday" in t:
+        return now - timedelta(days=1)
+    m = re.search(r"(\d+)\+?\s+days?", t)
+    return now - timedelta(days=int(m.group(1))) if m else None
+
+
+def _job_id(p: dict, path: str) -> str:
+    # bulletFields[0] is the requisition id on the tenants we checked ("R_1526550", "JR2027176");
+    # the externalPath ends with "_<req id>" as a fallback.
+    bullets = p.get("bulletFields") or []
+    return bullets[0] if bullets else path.rsplit("_", 1)[-1]
+
+
+async def fetch(session, entry):
+    url = f"{_api(entry)}/jobs"
+    found: dict[str, Job] = {}
+    errors = 0
+    for q in entry.get("queries", QUERIES):
+        total = None
+        for page in range(MAX_PAGES):
+            body = {"appliedFacets": {}, "limit": PAGE, "offset": page * PAGE, "searchText": q}
+            try:
+                data = await get_json(session, url, method="POST", json=body,
+                                      headers={"Content-Type": "application/json"})
+            except FetchError:
+                errors += 1
+                break
+            if total is None:
+                total = data.get("total") or 0   # only valid on the first page
+            posts = data.get("jobPostings") or []
+            for p in posts:
+                path = p.get("externalPath", "")
+                if not path:
+                    continue
+                job_id = _job_id(p, path)
+                if job_id in found:
+                    continue
+                loc = (p.get("locationsText") or "").strip()
+                multi = bool(re.match(r"^\d+\s+locations?$", loc, re.I))
+                found[job_id] = Job(
+                    source=NAME, company=entry["name"], job_id=job_id, title=(p.get("title") or "").strip(),
+                    url=f"{_base(entry)}/en-US/{entry['site']}{path}",
+                    locations=[] if multi or not loc else [loc], posted_at=_posted(p.get("postedOn")),
+                    remote="remote" in (loc + " " + (p.get("remoteType") or "")).lower(),
+                    extra={"path": path, "needs_detail": multi},
+                )
+            if len(posts) < PAGE or (page + 1) * PAGE >= total:
+                break
+    if errors and not found:
+        raise FetchError(f"all Workday searches failed for {entry['name']}")
+    return list(found.values())
+
+
+async def enrich(session, entry, job):
+    """Fetch the posting detail: full location list (with country), exact date, description."""
+    data = await get_json(session, f"{_api(entry)}{job.extra['path']}")
+    info = data.get("jobPostingInfo") or {}
+    locs = [l for l in [info.get("location")] + list(info.get("additionalLocations") or []) if l]
+    # Only the primary location has a structured country; add it when the text lacks it.
+    country = (info.get("country") or {}).get("descriptor", "")
+    if country and locs and country.lower() not in locs[0].lower():
+        locs[0] = f"{locs[0]}, {country}"
+    if locs:
+        job.locations = locs
+    # startDate ("2026-10-30") is the real posting date; the list only had "N Days Ago".
+    job.posted_at = parse_time(info.get("startDate")) or job.posted_at
+    if "remote" in (info.get("remoteType") or "").lower():
+        job.remote = True
+    job.description = html_to_text(info.get("jobDescription"))
+    job.extra["needs_detail"] = False

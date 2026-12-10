@@ -1,0 +1,54 @@
+# Job bot settings. Webhook URLs go in .env, not here.
+
+# Which countries' jobs to post. US jobs are also screened for visa sponsorship.
+countries: [CA, US]
+
+# Discord role to ping for each channel (Developer Mode -> right-click role -> Copy Role ID).
+# Leave blank for no ping. The role must allow "anyone to @mention this role".
+channels:
+  internship:
+    role_id: ""
+  newgrad:
+    role_id: ""
+
+# Minutes between checks, per platform.
+intervals:
+  greenhouse: 5
+  lever: 5
+  ashby: 5
+  smartrecruiters: 10
+  workday: 15     # ~70 companies x up to 24 searches each, so checked less often
+  github: 15
+  frogg: 15
+  amazon: 10
+  microsoft: 10
+  google: 10
+  apple: 10
+  meta: 10
+  netflix: 10
+  ibm: 10
+
+# US jobs and visa sponsorship:
+#   drop_no = skip US postings that say they won't sponsor a visa or need citizenship/clearance (default)
+#   off     = post US jobs without checking
+us_sponsorship: drop_no
+
+# How many sources of one platform are checked at the same time.
+concurrency:
+  workday: 3
+  smartrecruiters: 3
+
+# On first sight of a company, post jobs from the last N days (0 = post nothing, just remember them).
+backfill_days: 0
+
+# Ignore postings older than this, e.g. old jobs that only just became visible.
+max_age_days: 30
+
+# Hour of the day (local time, 24h) for the daily summary in the status channel.
+summary_hour: 9
+
+# Extra keywords, added to the built-in lists in jobbot/filters.py.
+filters:
+  extra_role_keywords: []        # titles containing these count as relevant roles
+  extra_exclude_keywords: []     # non-tech words that reject a title (unless it's clearly tech)
+  exclude_title_keywords: []     # always reject titles containing these

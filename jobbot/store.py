@@ -1,0 +1,118 @@
+"""SQLite memory: which jobs were seen/posted, and the health of each source."""
+
+from __future__ import annotations
+
+import sqlite3
+import time
+from pathlib import Path
+
+from .models import Job
+
+
+class Store:
+    def __init__(self, path: Path | str):
+        # path may be ":memory:" for a throwaway database (used by --dry-run).
+        self.db = sqlite3.connect(path)
+        self.db.executescript(
+            """
+            CREATE TABLE IF NOT EXISTS seen (
+                key        TEXT PRIMARY KEY,
+                fuzzy_key  TEXT,
+                url_key    TEXT,
+                posted     INTEGER NOT NULL DEFAULT 0,
+                first_seen REAL NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS seen_fuzzy ON seen (fuzzy_key) WHERE posted = 1;
+            CREATE INDEX IF NOT EXISTS seen_url ON seen (url_key) WHERE posted = 1;
+            CREATE TABLE IF NOT EXISTS sources (
+                source_key   TEXT PRIMARY KEY,
+                seeded       INTEGER NOT NULL DEFAULT 0,
+                last_ok      REAL,
+                last_error   TEXT,
+                failures     INTEGER NOT NULL DEFAULT 0,
+                alerted      INTEGER NOT NULL DEFAULT 0,
+                last_count   INTEGER
+            );
+            CREATE TABLE IF NOT EXISTS stats (
+                day    TEXT PRIMARY KEY,
+                posted INTEGER NOT NULL DEFAULT 0
+            );
+            """
+        )
+        self.db.commit()
+
+    # ---------------------------------------------------------------- jobs
+
+    def unseen(self, keys: list[str]) -> set[str]:
+        if not keys:
+            return set()
+        found = set()
+        for i in range(0, len(keys), 500):
+            chunk = keys[i:i + 500]
+            q = f"SELECT key FROM seen WHERE key IN ({','.join('?' * len(chunk))})"
+            found.update(r[0] for r in self.db.execute(q, chunk))
+        return set(keys) - found
+
+    def already_posted(self, job: Job) -> bool:
+        """True if the same job was already posted from another source.
+
+        Matches on company + title + first location, or on the same apply link.
+        """
+        return self.db.execute(
+            "SELECT 1 FROM seen WHERE posted = 1 AND (fuzzy_key = ? OR url_key = ?) LIMIT 1",
+            (job.fuzzy_key, job.url_key),
+        ).fetchone() is not None
+
+    def mark(self, jobs: list[Job], posted: bool):
+        """Remember jobs as seen (and whether they were posted)."""
+        now = time.time()
+        self.db.executemany(
+            "INSERT INTO seen (key, fuzzy_key, url_key, posted, first_seen) VALUES (?, ?, ?, ?, ?) "
+            "ON CONFLICT(key) DO UPDATE SET posted = MAX(posted, excluded.posted)",
+            [(j.key, j.fuzzy_key, j.url_key, int(posted), now) for j in jobs],
+        )
+        if posted and jobs:
+            day = time.strftime("%Y-%m-%d")
+            self.db.execute(
+                "INSERT INTO stats (day, posted) VALUES (?, ?) "
+                "ON CONFLICT(day) DO UPDATE SET posted = posted + excluded.posted", (day, len(jobs)))
+        self.db.commit()
+
+    # ---------------------------------------------------------------- sources
+
+    def is_seeded(self, source_key: str) -> bool:
+        row = self.db.execute("SELECT seeded FROM sources WHERE source_key = ?", (source_key,)).fetchone()
+        return bool(row and row[0])
+
+    def source_ok(self, source_key: str, count: int):
+        self.db.execute(
+            "INSERT INTO sources (source_key, seeded, last_ok, failures, alerted, last_count) "
+            "VALUES (?, 1, ?, 0, 0, ?) ON CONFLICT(source_key) DO UPDATE SET "
+            "seeded = 1, last_ok = excluded.last_ok, failures = 0, alerted = 0, last_count = excluded.last_count",
+            (source_key, time.time(), count))
+        self.db.commit()
+
+    def source_failed(self, source_key: str, error: str) -> int:
+        self.db.execute(
+            "INSERT INTO sources (source_key, failures, last_error) VALUES (?, 1, ?) "
+            "ON CONFLICT(source_key) DO UPDATE SET failures = failures + 1, last_error = excluded.last_error",
+            (source_key, error[:300]))
+        self.db.commit()
+        return self.db.execute("SELECT failures FROM sources WHERE source_key = ?", (source_key,)).fetchone()[0]
+
+    def mark_alerted(self, source_key: str) -> bool:
+        """Return True the first time a failing source is alerted on."""
+        cur = self.db.execute(
+            "UPDATE sources SET alerted = 1 WHERE source_key = ? AND alerted = 0", (source_key,))
+        self.db.commit()
+        return cur.rowcount == 1
+
+    def health(self) -> dict:
+        total, failing = self.db.execute(
+            "SELECT COUNT(*), SUM(failures >= 3) FROM sources").fetchone()
+        posted_today = self.db.execute(
+            "SELECT posted FROM stats WHERE day = ?", (time.strftime("%Y-%m-%d"),)).fetchone()
+        failing_names = [r[0] for r in self.db.execute(
+            "SELECT source_key FROM sources WHERE failures >= 3 ORDER BY source_key LIMIT 25")]
+        return {"sources": total or 0, "failing": failing or 0,
+                "failing_names": failing_names, "posted_today": posted_today[0] if posted_today else 0}

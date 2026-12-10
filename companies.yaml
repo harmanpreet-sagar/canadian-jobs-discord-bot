@@ -1,0 +1,233 @@
+# Job sources the bot checks. One line per company board or community list.
+# Platforms: greenhouse / lever / ashby / smartrecruiters (slug), workday (tenant, host, site),
+# github (category, url), and Big Tech sites (just name + platform).
+# To pause a source without deleting it, add `disabled: true`.
+
+# --- Community lists (cover many companies not listed below) ---
+- {name: SimplifyJobs New Grad, platform: github, category: newgrad, url: "https://raw.githubusercontent.com/SimplifyJobs/New-Grad-Positions/dev/.github/scripts/listings.json"}
+- {name: SimplifyJobs Internships, platform: github, category: internship, url: "https://raw.githubusercontent.com/SimplifyJobs/Summer2026-Internships/dev/.github/scripts/listings.json"}
+- {name: Frogg Canadian Internships, platform: frogg, category: internship, url: "https://raw.githubusercontent.com/seun-ipaye/frogg-canadian-internships/main/listings.json"}
+
+# --- Big Tech career sites (each has its own fetcher in jobbot/sources/) ---
+# Meta, Tesla and Uber block automated reading; their jobs arrive via the community lists.
+- {name: Amazon, platform: amazon}
+- {name: Microsoft, platform: microsoft}
+- {name: Google, platform: google}
+- {name: Apple, platform: apple}
+- {name: Netflix, platform: netflix}
+- {name: IBM, platform: ibm}
+
+# --- Greenhouse (70) ---
+- {name: "Adyen", platform: greenhouse, slug: "adyen"}
+- {name: "Affirm", platform: greenhouse, slug: "affirm"}
+- {name: "Airbnb", platform: greenhouse, slug: "airbnb"}
+- {name: "Alayacare", platform: greenhouse, slug: "alayacare"}
+- {name: "Anthropic", platform: greenhouse, slug: "anthropic"}
+- {name: "Asana", platform: greenhouse, slug: "asana"}
+- {name: "Block", platform: greenhouse, slug: "block"}
+- {name: "Borealis AI", platform: greenhouse, slug: "borealisai"}
+- {name: "Brex", platform: greenhouse, slug: "brex"}
+- {name: "Canonical", platform: greenhouse, slug: "canonical"}
+- {name: "Carta", platform: greenhouse, slug: "carta"}
+- {name: "CircleCI", platform: greenhouse, slug: "circleci"}
+- {name: "Cockroach Labs", platform: greenhouse, slug: "cockroachlabs"}
+- {name: "Coinbase", platform: greenhouse, slug: "coinbase"}
+- {name: "Consensys", platform: greenhouse, slug: "consensys"}
+- {name: "Coursera", platform: greenhouse, slug: "coursera"}
+- {name: "D2L", platform: greenhouse, slug: "d2l"}
+- {name: "Databricks", platform: greenhouse, slug: "databricks"}
+- {name: "Dialpad", platform: greenhouse, slug: "dialpad"}
+- {name: "DoorDash", platform: greenhouse, slug: "doordashcanada"}
+- {name: "Dropbox", platform: greenhouse, slug: "dropbox"}
+- {name: "Elastic", platform: greenhouse, slug: "elastic"}
+- {name: "Epic Games", platform: greenhouse, slug: "epicgames"}
+- {name: "Faire", platform: greenhouse, slug: "faire"}
+- {name: "Fivetran", platform: greenhouse, slug: "fivetran"}
+- {name: "Flexport", platform: greenhouse, slug: "flexport"}
+- {name: "Geotab", platform: greenhouse, slug: "geotab"}
+- {name: "GitLab", platform: greenhouse, slug: "gitlab"}
+- {name: "Grafana Labs", platform: greenhouse, slug: "grafanalabs"}
+- {name: "Gusto", platform: greenhouse, slug: "gusto"}
+- {name: "Honeycomb", platform: greenhouse, slug: "honeycomb"}
+- {name: "Instacart", platform: greenhouse, slug: "instacart"}
+- {name: "Later", platform: greenhouse, slug: "later"}
+- {name: "Lattice", platform: greenhouse, slug: "lattice"}
+- {name: "League", platform: greenhouse, slug: "leagueinc"}
+- {name: "Lightmatter", platform: greenhouse, slug: "lightmatter"}
+- {name: "Lucid", platform: greenhouse, slug: "lucidmotors"}
+- {name: "Lyft", platform: greenhouse, slug: "lyft"}
+- {name: "Mattermost", platform: greenhouse, slug: "mattermost"}
+- {name: "Mejuri", platform: greenhouse, slug: "mejuri"}
+- {name: "Mercury", platform: greenhouse, slug: "mercury"}
+- {name: "MongoDB", platform: greenhouse, slug: "mongodb"}
+- {name: "Mozilla", platform: greenhouse, slug: "mozilla"}
+- {name: "Netskope", platform: greenhouse, slug: "netskope"}
+- {name: "Okta", platform: greenhouse, slug: "okta"}
+- {name: "PagerDuty", platform: greenhouse, slug: "pagerduty"}
+- {name: "Pinterest", platform: greenhouse, slug: "pinterest"}
+- {name: "Point72", platform: greenhouse, slug: "point72"}
+- {name: "Questrade", platform: greenhouse, slug: "questrade"}
+- {name: "Reddit", platform: greenhouse, slug: "reddit"}
+- {name: "Ripple", platform: greenhouse, slug: "ripple"}
+- {name: "Robinhood", platform: greenhouse, slug: "robinhood"}
+- {name: "Roblox", platform: greenhouse, slug: "roblox"}
+- {name: "Samsara", platform: greenhouse, slug: "samsara"}
+- {name: "Scale AI", platform: greenhouse, slug: "scaleai"}
+- {name: "SentinelOne", platform: greenhouse, slug: "sentinellabs"}
+- {name: "Shakepay", platform: greenhouse, slug: "shakepay"}
+- {name: "StackAdapt", platform: greenhouse, slug: "stackadapt"}
+- {name: "Stripe", platform: greenhouse, slug: "stripe"}
+- {name: "Tailscale", platform: greenhouse, slug: "tailscale"}
+- {name: "Tanium", platform: greenhouse, slug: "tanium"}
+- {name: "Tenstorrent", platform: greenhouse, slug: "tenstorrent"}
+- {name: "Toast", platform: greenhouse, slug: "toast"}
+- {name: "Tower Research", platform: greenhouse, slug: "towerresearchcapital"}
+- {name: "Twilio", platform: greenhouse, slug: "twilio"}
+- {name: "Unbounce", platform: greenhouse, slug: "unbounce"}
+- {name: "Verkada", platform: greenhouse, slug: "verkada"}
+- {name: "Waymo", platform: greenhouse, slug: "waymo"}
+- {name: "Wiz", platform: greenhouse, slug: "wizinc"}
+- {name: "Zscaler", platform: greenhouse, slug: "zscaler"}
+
+# --- Lever (13) ---
+- {name: "Achievers", platform: lever, slug: "achievers"}
+- {name: "Equitable Bank", platform: lever, slug: "eqbank"}
+- {name: "Fullscript", platform: lever, slug: "fullscript"}
+- {name: "Kepler", platform: lever, slug: "kepler"}
+- {name: "Magnet Forensics", platform: lever, slug: "magnetforensics"}
+- {name: "Match Group", platform: lever, slug: "matchgroup"}
+- {name: "Plooto", platform: lever, slug: "plooto"}
+- {name: "PointClickCare", platform: lever, slug: "pointclickcare"}
+- {name: "Sonatype", platform: lever, slug: "sonatype"}
+- {name: "Toptal", platform: lever, slug: "toptal"}
+- {name: "Waabi", platform: lever, slug: "waabi"}
+- {name: "Wattpad", platform: lever, slug: "wattpad"}
+- {name: "Wave", platform: lever, slug: "waveapps"}
+
+# --- Ashby (47) ---
+- {name: "1Password", platform: ashby, slug: "1password"}
+- {name: "Amplitude", platform: ashby, slug: "amplitude"}
+- {name: "Benevity", platform: ashby, slug: "benevity"}
+- {name: "Cerebras", platform: ashby, slug: "cerebras"}
+- {name: "Clearco", platform: ashby, slug: "clearco"}
+- {name: "ClickUp", platform: ashby, slug: "clickup"}
+- {name: "Cohere", platform: ashby, slug: "cohere"}
+- {name: "Cribl", platform: ashby, slug: "cribl"}
+- {name: "Docebo", platform: ashby, slug: "docebo"}
+- {name: "Docker", platform: ashby, slug: "docker"}
+- {name: "Felix Health", platform: ashby, slug: "felix"}
+- {name: "Float", platform: ashby, slug: "float"}
+- {name: "Harvey", platform: ashby, slug: "harvey"}
+- {name: "Hopper", platform: ashby, slug: "hopper"}
+- {name: "Jobber", platform: ashby, slug: "jobber"}
+- {name: "Kindred", platform: ashby, slug: "kindred"}
+- {name: "Klue", platform: ashby, slug: "klue"}
+- {name: "Koho", platform: ashby, slug: "koho"}
+- {name: "Kraken", platform: ashby, slug: "kraken.com"}
+- {name: "Lightspeed", platform: ashby, slug: "lightspeedhq"}
+- {name: "Loopio", platform: ashby, slug: "loopio"}
+- {name: "Miovision", platform: ashby, slug: "miovision"}
+- {name: "Neo Financial", platform: ashby, slug: "neofinancial"}
+- {name: "Nubank", platform: ashby, slug: "nubank"}
+- {name: "OpenAI", platform: ashby, slug: "openai"}
+- {name: "Paddle", platform: ashby, slug: "paddle"}
+- {name: "Perplexity", platform: ashby, slug: "perplexity"}
+- {name: "Procurify", platform: ashby, slug: "procurify"}
+- {name: "Quora", platform: ashby, slug: "quora"}
+- {name: "Ramp", platform: ashby, slug: "ramp"}
+- {name: "Rewind", platform: ashby, slug: "rewind"}
+- {name: "Sentry", platform: ashby, slug: "sentry"}
+- {name: "Skydio", platform: ashby, slug: "skydio"}
+- {name: "Snowflake", platform: ashby, slug: "snowflake"}
+- {name: "Snyk", platform: ashby, slug: "snyk"}
+- {name: "Substack", platform: ashby, slug: "substack"}
+- {name: "Temporal", platform: ashby, slug: "temporal"}
+- {name: "Thinkific", platform: ashby, slug: "thinkific"}
+- {name: "Thumbtack", platform: ashby, slug: "thumbtack"}
+- {name: "Top Hat", platform: ashby, slug: "top-hat"}
+- {name: "Trulioo", platform: ashby, slug: "trulioo"}
+- {name: "Vanta", platform: ashby, slug: "vanta"}
+- {name: "Visier", platform: ashby, slug: "visier"}
+- {name: "Voleon", platform: ashby, slug: "voleon"}
+- {name: "Wealthsimple", platform: ashby, slug: "wealthsimple"}
+- {name: "Webflow", platform: ashby, slug: "webflow"}
+- {name: "Zip", platform: ashby, slug: "zip"}
+
+# --- SmartRecruiters (4) ---
+- {name: "Bosch", platform: smartrecruiters, slug: "BoschGroup"}
+- {name: "Hootsuite", platform: smartrecruiters, slug: "hootsuite"}
+- {name: "Ubisoft", platform: smartrecruiters, slug: "Ubisoft2"}
+- {name: "Wise", platform: smartrecruiters, slug: "wise"}
+
+# --- Workday (71) ---
+- {name: "Accenture", platform: workday, tenant: "accenture", host: wd103, site: "AccentureCareers"}
+- {name: "Adobe", platform: workday, tenant: "adobe", host: wd5, site: "external_experienced"}
+- {name: "AGF", platform: workday, tenant: "agf", host: wd3, site: "agf_Careers"}
+- {name: "Analog Devices", platform: workday, tenant: "analogdevices", host: wd1, site: "External"}
+- {name: "Arctic Wolf", platform: workday, tenant: "arcticwolf", host: wd1, site: "External"}
+- {name: "Bank of America", platform: workday, tenant: "ghr", host: wd1, site: "Lateral-US"}
+- {name: "BlackBerry", platform: workday, tenant: "bb", host: wd3, site: "BlackBerry"}
+- {name: "BMO", platform: workday, tenant: "bmo", host: wd3, site: "External"}
+- {name: "Boeing", platform: workday, tenant: "boeing", host: wd1, site: "External_Careers"}
+- {name: "Broadcom", platform: workday, tenant: "broadcom", host: wd1, site: "External_Career"}
+- {name: "Bruce Power", platform: workday, tenant: "brucepower", host: wd3, site: "brucepower"}
+- {name: "Cadence", platform: workday, tenant: "cadence", host: wd1, site: "External_Careers"}
+- {name: "CAE", platform: workday, tenant: "cae", host: wd3, site: "career"}
+- {name: "Capital One", platform: workday, tenant: "capitalone", host: wd12, site: "Capital_One"}
+- {name: "Capital Power", platform: workday, tenant: "capitalpower", host: wd10, site: "External"}
+- {name: "Cboe", platform: workday, tenant: "cboe", host: wd1, site: "External_Career_CBOE"}
+- {name: "Cenovus", platform: workday, tenant: "cenovus", host: wd3, site: "Careers"}
+- {name: "CIBC", platform: workday, tenant: "cibc", host: wd3, site: "search"}
+- {name: "Ciena", platform: workday, tenant: "ciena", host: wd5, site: "Careers"}
+- {name: "Cisco", platform: workday, tenant: "cisco", host: wd5, site: "cisco_Careers"}
+- {name: "Citi", platform: workday, tenant: "citi", host: wd5, site: "2"}
+- {name: "Cogeco", platform: workday, tenant: "cogeco", host: wd3, site: "cogeco_Careers"}
+- {name: "CPP Investments", platform: workday, tenant: "cppib", host: wd10, site: "cppinvestments"}
+- {name: "CrowdStrike", platform: workday, tenant: "crowdstrike", host: wd5, site: "crowdstrikeCareers"}
+- {name: "Desjardins", platform: workday, tenant: "desjardins", host: wd10, site: "Desjardins"}
+- {name: "Enbridge", platform: workday, tenant: "enbridge", host: wd3, site: "enbridge_careers"}
+- {name: "Generac", platform: workday, tenant: "generac", host: wd5, site: "external"}
+- {name: "General Motors", platform: workday, tenant: "generalmotors", host: wd5, site: "Careers_GM"}
+- {name: "HP", platform: workday, tenant: "hp", host: wd5, site: "ExternalCareerSite"}
+- {name: "HPE", platform: workday, tenant: "hpe", host: wd5, site: "Jobsathpe"}
+- {name: "Intact", platform: workday, tenant: "intactfc", host: wd3, site: "IntactFC"}
+- {name: "Intel", platform: workday, tenant: "intel", host: wd1, site: "External"}
+- {name: "Interac", platform: workday, tenant: "interac", host: wd3, site: "Interac"}
+- {name: "Leidos", platform: workday, tenant: "leidos", host: wd5, site: "External"}
+- {name: "Magna", platform: workday, tenant: "magna", host: wd3, site: "Magna"}
+- {name: "Manulife", platform: workday, tenant: "manulife", host: wd3, site: "MFCJH_Jobs"}
+- {name: "Marvell", platform: workday, tenant: "marvell", host: wd1, site: "MarvellCareers"}
+- {name: "Mastercard", platform: workday, tenant: "mastercard", host: wd1, site: "CorporateCareers"}
+- {name: "Micron", platform: workday, tenant: "micron", host: wd1, site: "External"}
+- {name: "Mitel", platform: workday, tenant: "mitel", host: wd3, site: "mitelCareers"}
+- {name: "Moneris", platform: workday, tenant: "moneris", host: wd3, site: "Moneris"}
+- {name: "Morgan Stanley", platform: workday, tenant: "ms", host: wd5, site: "External"}
+- {name: "Motorola Solutions", platform: workday, tenant: "motorolasolutions", host: wd5, site: "Careers"}
+- {name: "NVIDIA", platform: workday, tenant: "nvidia", host: wd5, site: "NVIDIAExternalCareerSite"}
+- {name: "OMERS", platform: workday, tenant: "omers", host: wd3, site: "OMERS_External"}
+- {name: "Ontario Teachers' Pension Plan", platform: workday, tenant: "otppb", host: wd3, site: "OntarioTeachers_Careers"}
+- {name: "PayPal", platform: workday, tenant: "paypal", host: wd1, site: "jobs"}
+- {name: "Proofpoint", platform: workday, tenant: "proofpoint", host: wd5, site: "proofpointCareers"}
+- {name: "PwC", platform: workday, tenant: "pwc", host: wd3, site: "Global_Experienced_Careers"}
+- {name: "RBC", platform: workday, tenant: "rbc", host: wd3, site: "RBCGLOBAL1"}
+- {name: "RBC", platform: workday, tenant: "rbc", host: wd3, site: "RBCEARLYTALENT1"}
+- {name: "RBC", platform: workday, tenant: "rbc", host: wd3, site: "ExternalPrivatePostingStudents"}
+- {name: "Red Hat", platform: workday, tenant: "redhat", host: wd5, site: "jobs"}
+- {name: "RTX (Pratt & Whitney)", platform: workday, tenant: "globalhr", host: wd5, site: "REC_RTX_Ext_Gateway"}
+- {name: "SailPoint", platform: workday, tenant: "sailpoint", host: wd1, site: "sailpoint"}
+- {name: "Salesforce", platform: workday, tenant: "salesforce", host: wd12, site: "External_Career_Site"}
+- {name: "Samsung", platform: workday, tenant: "sec", host: wd3, site: "Samsung_Careers"}
+- {name: "State Street", platform: workday, tenant: "statestreet", host: wd1, site: "Global"}
+- {name: "Sun Life", platform: workday, tenant: "sunlife", host: wd3, site: "Experienced-Jobs"}
+- {name: "Suncor", platform: workday, tenant: "suncor", host: wd1, site: "Suncor_External"}
+- {name: "TC Energy", platform: workday, tenant: "tcenergy", host: wd3, site: "CAREER_SITE_TC"}
+- {name: "TD", platform: workday, tenant: "td", host: wd3, site: "TD_Bank_Careers"}
+- {name: "Thales", platform: workday, tenant: "thales", host: wd3, site: "Careers"}
+- {name: "Thomson Reuters", platform: workday, tenant: "thomsonreuters", host: wd5, site: "External_Career_Site"}
+- {name: "TMX Group", platform: workday, tenant: "tmx", host: wd3, site: "tmx_Careers"}
+- {name: "Trend Micro", platform: workday, tenant: "trendmicro", host: wd3, site: "External"}
+- {name: "Trimble", platform: workday, tenant: "trimble", host: wd1, site: "trimbleCareers"}
+- {name: "Wells Fargo", platform: workday, tenant: "wf", host: wd1, site: "WellsFargoJobs"}
+- {name: "Workday", platform: workday, tenant: "workday", host: wd5, site: "Workday"}
+- {name: "Zebra Technologies", platform: workday, tenant: "zebra", host: wd501, site: "zebra_Careers"}
+- {name: "Zendesk", platform: workday, tenant: "zendesk", host: wd1, site: "zendesk"}
