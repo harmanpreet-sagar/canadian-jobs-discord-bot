@@ -18,17 +18,22 @@ Optional "queries": [...] to override QUERIES.
 
 import asyncio
 import re
+import time
 from datetime import datetime, timedelta, timezone
 
 from ..filters import job_level
-from ..models import FetchError, Job, get_json, html_to_text, parse_time
+from ..models import FetchError, Job, RateLimited, get_json, html_to_text, parse_time
 
 NAME = "workday"
 # Kept short on purpose: Workday rate-limits by IP across all companies.
 QUERIES = ["intern", "co-op", "new grad", "graduate", "student"]
 PAGE = 20          # Workday's maximum page size
 MAX_PAGES = 10     # safety cap per query
-PAUSE = 0.5        # seconds between requests to the same company
+PAUSE = 1.0        # seconds between requests to the same company
+COOLDOWN = 20 * 60  # after a "too many requests", leave that server cluster alone this long
+
+# Server cluster (wd1, wd3, ...) -> time.monotonic() until which we don't contact it.
+_cooldown_until: dict[str, float] = {}
 
 # Results are ordered by relevance, so we keep reading pages only while they still contain
 # intern / new grad titles. Small companies stop after one page; big ones (e.g. NVIDIA,
@@ -71,6 +76,9 @@ def _job_id(p: dict, path: str) -> str:
 
 async def fetch(session, entry):
     url = f"{_api(entry)}/jobs"
+    host = entry["host"]
+    if time.monotonic() < _cooldown_until.get(host, 0):
+        raise RateLimited(f"{host} is cooling down after a rate limit")
     found: dict[str, Job] = {}
     error = None
     for q in entry.get("queries", QUERIES):
@@ -108,7 +116,12 @@ async def fetch(session, entry):
                 )
             if len(posts) < PAGE or (page + 1) * PAGE >= total or entry_level_on_page == 0:
                 break
-    if error and not found:
+    if isinstance(error, RateLimited):
+        # Workday limits by IP across a whole cluster, so pause every company on it.
+        _cooldown_until[host] = time.monotonic() + COOLDOWN
+        if not found:
+            raise error
+    elif error and not found:
         raise FetchError(f"Workday search failed for {entry['name']}: {error}")
     return list(found.values())
 

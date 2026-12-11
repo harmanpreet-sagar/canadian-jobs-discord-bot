@@ -22,8 +22,8 @@ import yaml
 from dotenv import load_dotenv
 
 from .discord_post import Poster
-from .filters import Filters, job_level, sponsorship_status
-from .models import FetchError, Job
+from .filters import Filters, job_level, sponsorship_status, uk_restricted
+from .models import FetchError, Job, RateLimited
 from .sources import load_sources
 from .store import Store
 
@@ -112,6 +112,10 @@ class JobBot:
         module = self.sources[entry["platform"]]
         try:
             jobs = await module.fetch(session, entry)
+        except RateLimited as e:
+            # The site asked us to slow down; that's not a broken source, so no failure count.
+            log.info("%s rate limited, retrying next cycle: %s", key, e)
+            return
         except (FetchError, aiohttp.ClientError, asyncio.TimeoutError, KeyError, ValueError) as e:
             await self.source_failed(key, str(e))
             return
@@ -150,6 +154,7 @@ class JobBot:
             posted = await self.poster.post_job(job, sponsorship)
             if posted:
                 log.info("Posted [%s] %s - %s", job.category, job.company, job.title)
+                self.store.save_post(job, sponsorship)
             # Saved after each post (and even if Discord failed), so a crash or a
             # single bad job never causes repeats or blocks the rest.
             self.store.mark([job], posted=posted)
@@ -179,6 +184,13 @@ class JobBot:
             sponsorship = sponsorship_status(job)
             if sponsorship == "no":
                 return False, sponsorship
+        # UK jobs: Canadians don't need a sponsor (Youth Mobility visa); only citizenship
+        # or clearance requirements rule them out.
+        if job.country == "UK" and self.cfg.get("us_sponsorship", "drop_no") != "off":
+            if job.description is None:
+                await self.fetch_details(session, entry, module, job)
+            if uk_restricted(job):
+                return False, None
         return True, sponsorship
 
     async def fetch_details(self, session, entry, module, job: Job):
@@ -198,7 +210,7 @@ class JobBot:
         if failures >= ALERT_AFTER_FAILURES and self.store.mark_alerted(key):
             await self.poster.post_status(
                 f"⚠️ `{key}` has failed {failures} checks in a row: {error[:200]}\n"
-                "It may have moved to a different job platform; update companies.yaml.")
+                "Check the company's job page still works; if it moved to a different job platform, update companies.yaml.")
 
     # ------------------------------------------------------------------ scheduling
 
@@ -250,6 +262,10 @@ class JobBot:
             tasks = [self.platform_loop(session, p, e, once) for p, e in self.by_platform.items()]
             if not once:
                 tasks.append(self.daily_summary_loop())
+                token = os.getenv("DISCORD_BOT_TOKEN", "").strip()
+                if token and not self.dry_run:
+                    from .commands import run_commands   # needs discord.py; only loaded when used
+                    tasks.append(run_commands(self.store, token))
             await asyncio.gather(*tasks)
 
 

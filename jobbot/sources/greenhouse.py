@@ -18,7 +18,8 @@ _SPLIT = re.compile(r"\s*(?:[•|;]|\s/\s)\s*")
 _JUNK = {"", "n/a", "na", "tbd", "multiple locations"}
 
 # Countries are spelled several ways across postings; treat these as the same.
-_ALIASES = [("us", "usa", "u.s.", "united states", "united states of america"), ("canada",)]  # not "CA": that is usually California
+_ALIASES = [("us", "usa", "u.s.", "united states", "united states of america"), ("canada",),
+            ("uk", "gb", "united kingdom", "great britain", "england", "scotland", "wales")]  # not "CA": that is usually California
 
 
 def _mentions(text: str, country: str) -> bool:

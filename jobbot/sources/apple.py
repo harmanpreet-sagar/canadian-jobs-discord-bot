@@ -33,7 +33,7 @@ NAME = "apple"
 BASE = "https://jobs.apple.com/en-us"
 PAGE_SIZE = 20
 MAX_PAGES = 10
-LOCATIONS = ["united-states-USA", "canada-CANC"]
+LOCATIONS = ["united-states-USA", "canada-CANC", "united-kingdom-GBR"]
 INTERN_TEAM = "internships-STDNT-INTRN"
 KEYWORDS = ["internship", "graduate", "co-op", "university", "student"]
 

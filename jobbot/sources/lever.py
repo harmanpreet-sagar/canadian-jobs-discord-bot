@@ -10,8 +10,8 @@ Config entry: {"name": "Palantir", "platform": "lever", "slug": "palantir"}  (ad
 from ..models import Job, get_json, html_to_text, parse_time
 
 NAME = "lever"
-COUNTRY = {"CA": "Canada", "US": "USA"}
-ALIASES = {"CA": ("canada",), "US": ("usa", "united states", "u.s.")}
+COUNTRY = {"CA": "Canada", "US": "USA", "GB": "UK"}
+ALIASES = {"CA": ("canada",), "US": ("usa", "united states", "u.s."), "GB": ("uk", "united kingdom", "england")}
 
 
 async def fetch(session, entry):
@@ -23,7 +23,7 @@ async def fetch(session, entry):
         locs = [l for l in (cats.get("allLocations") or [cats.get("location")]) if l]
 
         # Locations are free text ("New York, NY"); append the posting's country code
-        # for CA/US so the country filter can match, unless it is already spelled out.
+        # for CA/US/UK so the country filter can match, unless it is already spelled out.
         code = j.get("country") or ""
         if code in COUNTRY:
             names = ALIASES[code]

@@ -23,7 +23,7 @@ SEARCH_URL = BASE + "/api/apply/v2/jobs"
 DOMAIN = "netflix.com"
 PAGE_SIZE = 10      # server-side cap
 MAX_PAGES = 10
-LOCATIONS = ["United States", "Canada"]
+LOCATIONS = ["United States", "Canada", "United Kingdom"]
 QUERIES = ["intern", "internship", "co-op", "new grad", "university", "graduate", "early career"]
 
 COUNTRY_NAMES = {"United States of America": "USA"}

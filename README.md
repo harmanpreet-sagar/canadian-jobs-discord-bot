@@ -5,8 +5,9 @@
 ## 1. What it does
 
 Every 5–15 minutes JobBot checks public company job boards (Greenhouse, Lever, Ashby, SmartRecruiters, Workday, iCIMS, and the Amazon, Microsoft, Google, Apple, Netflix and IBM career sites) and community job lists (SimplifyJobs on GitHub, plus a Canadian internship list).
-It keeps tech internship/co-op and new-grad roles in **Canada** and the **US**. US roles are kept only if the posting doesn't say "no visa sponsorship".
+It keeps tech internship/co-op and new-grad roles in **Canada**, the **US** and the **UK**. US roles are kept only if the posting doesn't say "no visa sponsorship". UK roles are kept unless they need UK citizenship or a security clearance, since Canadians can work there on a Youth Mobility visa without a sponsor.
 Each new job is posted once to Discord through webhooks: internships go to one channel and new-grad roles to another, and each post pings a role. An optional third channel gets status messages.
+An optional `/jobbot` command lists recently posted jobs on demand, filtered by country, role and number of days.
 It costs nothing to run. Host it on your own Windows 11 PC or on an Oracle Cloud Always Free VM.
 
 ---
@@ -28,6 +29,13 @@ You need **Manage Server** permission on the server. Your own private server is 
    2. Go to **Server Settings** → **Roles**, right-click each role → **Copy Role ID**.
    3. Write the IDs down for step 3.
 6. **Let friends pick their own roles (optional, keep it simple).** Use **Server Settings** → **Onboarding** and add a question such as "Which alerts do you want?" that assigns the roles. A reaction-role bot you already use works too. Or just assign the roles by hand.
+7. **The `/jobbot` command (optional).** Webhooks can only post, so the command needs a bot account:
+   1. Go to <https://discord.com/developers/applications> → **New Application**, name it (e.g. "JobBot").
+   2. Open **Bot** → **Reset Token** → copy the token. It's a password: it goes in `.env` as `DISCORD_BOT_TOKEN=` and nowhere else.
+   3. Open **OAuth2** → **URL Generator**, tick **bot** and **applications.commands** (no bot permissions needed), open the generated link and add the bot to your server.
+   4. Restart JobBot. The log shows "Slash command ready", and typing `/jobbot` in any channel shows the options:
+      `country` (Canada / USA / UK), `days` (1–30, default 3) and `role` (Internship / New grad). Leave any out to include everything.
+   5. The reply is visible only to the person who ran the command. It lists jobs the bot has posted since the command was set up, newest first (up to 50).
 
 ---
 
@@ -51,7 +59,7 @@ Never commit `.env` or share it.
 
 | Key | What it does |
 | --- | --- |
-| `countries` | Countries to keep: `[CA, US]`. |
+| `countries` | Countries to keep: `[CA, US, UK]`. Remove one to stop posting its jobs. |
 | `channels.internship.role_id` | Role ID pinged on internship posts. Blank = no ping. |
 | `channels.newgrad.role_id` | Role ID pinged on new-grad posts. Blank = no ping. |
 | `intervals` | Minutes between checks, per platform (e.g. `greenhouse: 5`, `workday: 15`). |
@@ -61,7 +69,7 @@ Never commit `.env` or share it.
 | `filters.extra_role_keywords` | Extra words that make a title count as a tech role (e.g. `firmware`, `quant`). |
 | `filters.extra_exclude_keywords` | Extra non-tech words that reject a title, unless the title is clearly tech (e.g. "Marketing Data Analyst" still passes). |
 | `filters.exclude_title_keywords` | Words that reject a posting if they appear in the title (e.g. `senior`, `manager`). |
-| `us_sponsorship` | How US roles are handled when the posting mentions visa sponsorship. See the comments in the file. |
+| `us_sponsorship` | How US and UK roles are handled when the posting mentions visa sponsorship. See the comments in the file. |
 
 Put role IDs in quotes so YAML keeps them exactly, e.g. `role_id: "123456789012345678"`.
 
@@ -270,6 +278,7 @@ Oracle may reclaim Always Free instances that sit almost completely idle for a l
 | **One company keeps failing** | It probably changed platforms or its slug changed. Find the current board (see 3.4) and update or remove its line in `companies.yaml`. |
 | **Too many posts** | Tighten the filters: add words to `exclude_title_keywords` (e.g. `senior`, `staff`, `principal`, `manager`) and remove broad `extra_role_keywords`. |
 | **Webhook error 401 or 404** | The webhook was deleted or regenerated. Create a new one (step 2) and update the URL in `.env`, then restart. |
+| **"rate limited, retrying next cycle" in the log** | A job site (usually Workday) asked the bot to slow down. The bot pauses that Workday server cluster for 20 minutes and tries again; it doesn't count as a failure or trigger an alert. If it happens every cycle, raise `intervals.workday`. |
 | **Webhook error 429** | Discord rate limit. The bot waits and retries. If it happens a lot, raise `intervals`. |
 | **Duplicate posts** | Two copies of the bot are running (e.g. the scheduled task plus a manual run, or the PC and the VM). Run only one. |
 | **Windows: task runs but nothing happens** | Read `logs\jobbot.log`. Check that `.venv` exists in the project folder (step 4). |

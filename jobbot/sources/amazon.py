@@ -28,7 +28,7 @@ SEARCH_URL = "https://www.amazon.jobs/en/search.json"
 BASE_URL = "https://www.amazon.jobs"
 PAGE_SIZE = 100
 MAX_PAGES = 10
-COUNTRIES = ["USA", "CAN"]
+COUNTRIES = ["USA", "CAN", "GBR"]
 
 # Keyword searches, plus one category-only search (query None) for the
 # "studentprograms" business category, which catches early-career titles
@@ -36,7 +36,7 @@ COUNTRIES = ["USA", "CAN"]
 QUERIES = ["intern", "internship", "co-op", "new grad", "university",
            "graduate", "early career"]
 
-COUNTRY_NAMES = {"US": "USA", "CA": "Canada"}
+COUNTRY_NAMES = {"US": "USA", "CA": "Canada", "GB": "UK"}
 
 
 def _parse_posted(value: str | None) -> datetime | None:

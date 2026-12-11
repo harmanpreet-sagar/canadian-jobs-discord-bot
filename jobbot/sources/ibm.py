@@ -29,13 +29,13 @@ NAME = "ibm"
 SEARCH_URL = "https://www-api.ibm.com/search/api/v2"
 PAGE_SIZE = 100
 MAX_PAGES = 10
-COUNTRIES = ["United States", "Canada"]
+COUNTRIES = ["United States", "Canada", "United Kingdom"]
 LEVELS = ["Internship", "Entry Level"]
 KEYWORDS = "intern internship co-op coop \"new grad\" university graduate \"early career\" student"
 SOURCE_FIELDS = ["_id", "title", "url", "description", "dcdate", "field_keyword_05",
                  "field_keyword_08", "field_keyword_17", "field_keyword_18", "field_keyword_19"]
 
-COUNTRY_CODES = {"US": "USA", "CA": "Canada"}
+COUNTRY_CODES = {"US": "USA", "CA": "Canada", "GB": "UK"}
 
 
 def _query(offset: int) -> dict:

@@ -88,6 +88,10 @@ class FetchError(Exception):
     pass
 
 
+class RateLimited(FetchError):
+    """The site answered "too many requests". The source is fine; try again next cycle."""
+
+
 async def get_json(session: aiohttp.ClientSession, url: str, *, method: str = "GET",
                    retries: int = 2, **kwargs):
     """Fetch JSON with retries and backoff on 429/5xx. Raises FetchError on failure."""
@@ -104,6 +108,8 @@ async def get_json(session: aiohttp.ClientSession, url: str, *, method: str = "G
                         await asyncio.sleep(min(wait, 60))
                         delay *= 2
                         continue
+                if r.status == 429:
+                    raise RateLimited(f"HTTP 429 from {url}")
                 if r.status != 200:
                     raise FetchError(f"HTTP {r.status} from {url}")
                 return await r.json(content_type=None)

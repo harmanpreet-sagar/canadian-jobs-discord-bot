@@ -12,7 +12,7 @@ from .models import Job
 log = logging.getLogger("jobbot")
 
 COLORS = {"internship": 0x2ECC71, "newgrad": 0x3498DB}
-FLAGS = {"CA": "🇨🇦", "US": "🇺🇸"}
+FLAGS = {"CA": "🇨🇦", "US": "🇺🇸", "UK": "🇬🇧"}
 SPONSOR_LABEL = {"yes": "Sponsors visas", "unknown": "Sponsorship unknown"}
 SOURCE_LABEL = {
     "greenhouse": "Greenhouse", "lever": "Lever", "ashby": "Ashby", "workday": "Workday",

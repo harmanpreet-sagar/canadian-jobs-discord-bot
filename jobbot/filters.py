@@ -65,13 +65,24 @@ US_CITIES = [
     "boulder", "irvine", "bay area", "sf bay area", "silicon valley", "jersey city", "ann arbor",
     "long island", "san mateo", "redwood city", "south san francisco", "oakland", "berkeley",
 ]
+# UK cities that aren't better known elsewhere. Bare "London" means the UK ("London, ON" is
+# caught first by the province). Left out: Cambridge, Reading, York, Warwick (US/Canada twins).
+UK_CITIES = [
+    "london", "greater london", "canary wharf", "manchester", "edinburgh", "glasgow", "bristol",
+    "leeds", "birmingham", "belfast", "cardiff", "oxford", "milton keynes", "sheffield",
+    "nottingham", "liverpool", "newcastle upon tyne", "brighton", "leicester", "coventry",
+    "southampton", "aberdeen", "dundee", "swansea", "guildford", "slough", "bath, uk",
+]
 # Country words. The short codes "CAN"/"US"/"U.S." are case-sensitive so that "can"/"us"
 # in prose ("Remote, can be anywhere") don't count. "North America" is treated as US.
 RX_CA_COUNTRY = re.compile(r"\b(?i:canada)\b|\bCAN\b")
 RX_US_COUNTRY = re.compile(r"\b(?i:united states|usa|u\.s\.a|north america)\b|\bUS\b|\bU\.S\.")
+# "New England" is in the US and "New South Wales" in Australia; "GB" is case-sensitive.
+RX_UK_COUNTRY = re.compile(
+    r"(?<!new )(?<!south )\b(?i:uk|u\.k\.|united kingdom|great britain|britain|england|scotland|"
+    r"wales|northern ireland|gbr)\b|\bGB\b", re.I)
 RX_FOREIGN = _rx([
-    "uk", "united kingdom", "england", "scotland", "wales", "northern ireland", "ireland",
-    "gbr", "india", "germany", "deutschland", "france", "netherlands", "belgium", "spain",
+    "ireland", "india", "germany", "deutschland", "france", "netherlands", "belgium", "spain",
     "portugal", "italy", "switzerland", "austria", "poland", "czech republic", "czechia",
     "hungary", "romania", "bulgaria", "serbia", "croatia", "greece", "turkey", "türkiye",
     "sweden", "norway", "denmark", "finland", "estonia", "latvia", "lithuania", "ukraine",
@@ -88,6 +99,7 @@ RX_CA_PROV = _rx(CA_PROVINCES)
 RX_US_STATE = _rx(US_STATES)
 RX_CA_CITY = _rx(CA_CITIES)
 RX_US_CITY = _rx(US_CITIES)
+RX_UK_CITY = _rx(UK_CITIES)
 # A part that is just a code, optionally followed by a ZIP or Canadian postal code
 # ("WA", "WA 98101", "ON M5V 2T6"), or a part ending in one ("Seattle WA").
 RX_CODE = re.compile(r"(?:^|\s)([A-Z]{2,3})(?:\s+(?:\d{5}(?:-\d{4})?|[A-Z]\d[A-Z]\s?\d[A-Z]\d))?$")
@@ -115,11 +127,13 @@ def _code(part: str) -> str | None:
 
 
 def _country_tier(part: str) -> str | None:
-    """Explicit country in one part. Returns 'CA', 'US', 'XX' (foreign) or None."""
+    """Explicit country in one part. Returns 'CA', 'US', 'UK', 'XX' (other country) or None."""
     if RX_CA_COUNTRY.search(part):
         return "CA"
     if RX_US_COUNTRY.search(part):
         return "US"
+    if RX_UK_COUNTRY.search(part):
+        return "UK"
     if RX_FOREIGN.search(part) or RX_MEXICO.search(part):
         return "XX"
     return None
@@ -158,6 +172,8 @@ def _city_tier(part: str) -> str | None:
         return "CA"
     if RX_US_CITY.search(part):
         return "US"
+    if RX_UK_CITY.search(part):
+        return "UK"
     return None
 
 
@@ -179,30 +195,25 @@ def _one_location(s: str) -> str | None:
 
 @lru_cache(maxsize=20000)
 def location_country(loc: str) -> str | None:
-    """Return 'CA', 'US' or None for one location string.
+    """Return 'CA', 'US', 'UK' or None for one location string.
 
-    A string naming several places ("Toronto, ON / Seattle, WA") is 'CA' if any of them is
-    Canadian, matching job_country's rule. Cached: the same strings repeat across postings.
+    A string naming several places ("Toronto, ON / Seattle, WA") follows job_country's
+    priority. Cached: the same strings repeat across postings.
     """
     s = (loc or "").strip()
     if not s:
         return None
-    found = {_one_location(sub) for sub in RX_SUBLOC_SPLIT.split(s) if sub}
-    if "CA" in found:
-        return "CA"
-    if "US" in found:
-        return "US"
-    return None
+    return _pick({_one_location(sub) for sub in RX_SUBLOC_SPLIT.split(s) if sub})
+
+
+def _pick(found: set) -> str | None:
+    # Canada first (no visa needed), then the US, then the UK.
+    return next((c for c in ("CA", "US", "UK") if c in found), None)
 
 
 def job_country(job: Job) -> str | None:
     """Canada wins if any location is Canadian (no sponsorship check needed there)."""
-    found = {location_country(l) for l in job.locations}
-    if "CA" in found:
-        return "CA"
-    if "US" in found:
-        return "US"
-    return None
+    return _pick({location_country(l) for l in job.locations})
 
 
 # ================================================================== level
@@ -447,6 +458,22 @@ RX_YES_SPONSOR = re.compile(
     r"|\b(visa|immigration|h-?1b)\s+sponsorship\s+(is\s+|may\s+be\s+)?(available|provided|offered)"
     r"|\bsponsorship\s+(is\s+|may\s+be\s+)?available|\bopen\s+to\s+(visa\s+)?sponsorship"
     r"|\boffers?\s+(visa\s+)?sponsorship", re.I)
+
+
+# UK: Canadians can work there on a Youth Mobility visa without a sponsor, so "no sponsorship"
+# and "must have the right to work in the UK" are fine. Only citizenship or clearance rules a job out.
+RX_UK_RESTRICTED = re.compile(
+    r"\b(british|uk)\s+(citizens?|nationals?)(hip)?\s+(is\s+|are\s+)?(required|only)"
+    r"|\bmust\s+(be\s+)?(a\s+)?(british|uk)\s+(citizen|national)"
+    r"|\b(sc|dv|security|government)\s+(clearance|cleared|vetting)\b"
+    r"|\bclearance\s+(is\s+)?required\b", re.I)
+
+
+def uk_restricted(job: Job) -> bool:
+    """True if a UK posting needs citizenship or a security clearance."""
+    url_words = RX_URL_SEP.sub(" ", job.url or "")
+    return bool(RX_CLEARED.search(job.title or "") or RX_CLEARED.search(url_words)
+                or RX_UK_RESTRICTED.search(job.description or ""))
 
 
 def sponsorship_status(job: Job) -> str:

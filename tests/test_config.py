@@ -42,7 +42,7 @@ def test_no_duplicate_sources():
 
 
 def test_config_values():
-    assert set(CONFIG.get("countries", [])) <= {"CA", "US"}
+    assert set(CONFIG.get("countries", [])) <= {"CA", "US", "UK"}
     assert CONFIG.get("us_sponsorship", "drop_no") in ("drop_no", "off")
     for channel in ("internship", "newgrad"):
         role = (CONFIG.get("channels", {}).get(channel) or {}).get("role_id", "")

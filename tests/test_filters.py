@@ -21,7 +21,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from jobbot.filters import (  # noqa: E402
-    Filters, job_country, job_level, job_term, location_country, sponsorship_status,
+    Filters, job_country, job_level, job_term, location_country, sponsorship_status, uk_restricted,
 )
 from jobbot.models import Job  # noqa: E402
 
@@ -43,7 +43,10 @@ FILTERS = Filters({})
     ("Vancouver, WA", "US"),
     ("Vancouver, BC", "CA"),
     ("London, ON", "CA"),
-    ("London, UK", None),
+    ("London, UK", "UK"),
+    ("London", "UK"),
+    ("Cambridge, England", "UK"),
+    ("New England", None),
     ("London, ON, Canada", "CA"),
     ("Ontario, CA", "US"),                      # Ontario, California
     ("Ontario, OH", "US"),
@@ -64,8 +67,9 @@ FILTERS = Filters({})
     ("Turkey, TX", "US"),
     ("North Wales, PA", "US"),
     ("Portland, OR", "US"),
-    ("Irvine, UK", None),
-    ("Virginia Water, UK", None),
+    ("Irvine, UK", "UK"),
+    ("Virginia Water, UK", "UK"),
+    ("Dublin, Ireland", None),
     # Remote / hybrid wording
     ("Remote", None),
     ("Remote - Canada", "CA"),
@@ -112,7 +116,7 @@ def test_location_country(loc, expected):
 # Sampled from the Simplify lists (labels as they appear there).
 @pytest.mark.parametrize("loc, expected", [
     ("Toronto, ON, Canada", "CA"), ("Seattle, WA", "US"), ("Remote in USA", "US"),
-    ("Hillsboro, OR", "US"), ("Canada", "CA"), ("Bristol, UK", None),
+    ("Hillsboro, OR", "US"), ("Canada", "CA"), ("Bristol, UK", "UK"),
     ("McKeesport, PA", "US"), ("Long Island, New York", "US"), ("Manhattan, NYC", "US"),
     ("Ottawa, ON, Canada", "CA"), ("Bangalore, India", None), ("Singapore", None),
     ("Remote in Puerto Rico", "US"), ("Montreal, QC, Canada", "CA"), ("Florida", "US"),
@@ -124,7 +128,8 @@ def test_location_country_simplify_samples(loc, expected):
 def test_job_country_prefers_canada():
     assert job_country(make_job(locations=["Seattle, WA", "Toronto, ON"])) == "CA"
     assert job_country(make_job(locations=["Seattle, WA", "London, UK"])) == "US"
-    assert job_country(make_job(locations=["London, UK"])) is None
+    assert job_country(make_job(locations=["London, UK"])) == "UK"
+    assert job_country(make_job(locations=["London, UK", "Toronto, ON"])) == "CA"
     assert job_country(make_job(locations=[])) is None
 
 
@@ -140,6 +145,8 @@ def _simplify_truth(loc: str) -> str | None:
         return "CA"
     if re.search(r"\b(USA|US|U\.S\.|United States|NYC|Puerto Rico)\b", loc):
         return "US"
+    if re.search(r"\b(UK|United Kingdom|England|Scotland|Wales|London)\b", loc):
+        return "UK"
     from jobbot.filters import US_STATES
     if loc.strip().lower() in US_STATES or loc.strip() in US_CODES:
         return "US"
@@ -165,6 +172,25 @@ def test_simplify_location_agreement():
                 agree += location_country(loc) == _simplify_truth(loc)
     assert total > 1000
     assert agree / total >= 0.99
+
+
+def test_classify_keeps_uk_when_enabled():
+    uk = Filters({"countries": ["CA", "US", "UK"]})
+    job = make_job("Software Engineer Intern", ["London, England, United Kingdom"])
+    assert uk.classify(job) and job.country == "UK"
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("Applicants must have the right to work in the UK.", False),   # Youth Mobility visa covers it
+    ("We are unable to offer visa sponsorship.", False),
+    ("This role requires SC clearance.", True),
+    ("Applicants must be a British citizen.", True),
+    ("UK nationals only due to the nature of the work.", True),
+])
+def test_uk_restricted(text, expected):
+    job = make_job("Software Engineer Intern", ["London, UK"])
+    job.description = text
+    assert uk_restricted(job) == expected
 
 
 # ------------------------------------------------------------------ level
@@ -281,7 +307,8 @@ def test_classify_fills_fields():
 
 
 def test_classify_rejects_foreign_and_non_tech():
-    assert not FILTERS.classify(make_job("Software Engineer Intern", ["London, UK"]))
+    assert not FILTERS.classify(make_job("Software Engineer Intern", ["London, UK"]))   # UK not in countries
+    assert not FILTERS.classify(make_job("Software Engineer Intern", ["Paris, France"]))
     assert not FILTERS.classify(make_job("Accounting Intern", ["Toronto, ON"]))
     assert not FILTERS.classify(make_job("Software Engineer II", ["Seattle, WA"]))
 

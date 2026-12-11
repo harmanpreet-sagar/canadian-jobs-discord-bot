@@ -1,4 +1,4 @@
-"""SQLite memory: which jobs were seen/posted, and the health of each source."""
+"""SQLite memory: which jobs were seen/posted, posted job details, and the health of each source."""
 
 from __future__ import annotations
 
@@ -33,6 +33,19 @@ class Store:
                 alerted      INTEGER NOT NULL DEFAULT 0,
                 last_count   INTEGER
             );
+            -- Details of posted jobs, for the /jobbot lookup command.
+            CREATE TABLE IF NOT EXISTS posts (
+                key         TEXT PRIMARY KEY,
+                company     TEXT NOT NULL,
+                title       TEXT NOT NULL,
+                url         TEXT NOT NULL,
+                locations   TEXT NOT NULL,
+                country     TEXT,
+                category    TEXT,
+                sponsorship TEXT,
+                job_date    REAL NOT NULL   -- the posting date, or when we posted it if unknown
+            );
+            CREATE INDEX IF NOT EXISTS posts_date ON posts (job_date);
             CREATE TABLE IF NOT EXISTS stats (
                 day    TEXT PRIMARY KEY,
                 posted INTEGER NOT NULL DEFAULT 0
@@ -77,6 +90,32 @@ class Store:
                 "INSERT INTO stats (day, posted) VALUES (?, ?) "
                 "ON CONFLICT(day) DO UPDATE SET posted = posted + excluded.posted", (day, len(jobs)))
         self.db.commit()
+
+    def save_post(self, job: Job, sponsorship: str | None):
+        """Keep a posted job's details so /jobbot can list it later."""
+        job_date = job.posted_at.timestamp() if job.posted_at else time.time()
+        self.db.execute(
+            "INSERT OR REPLACE INTO posts VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (job.key, job.company, job.title, job.url, " · ".join(job.locations),
+             job.country, job.category, sponsorship, job_date))
+        # Nobody looks up month-old jobs; keep the table small.
+        self.db.execute("DELETE FROM posts WHERE job_date < ?", (time.time() - 60 * 86400,))
+        self.db.commit()
+
+    def recent_posts(self, days: int, country: str | None = None,
+                     category: str | None = None) -> list[dict]:
+        """Posted jobs from the last `days` days, newest first. None means any."""
+        sql = "SELECT company, title, url, locations, country, category, sponsorship, job_date " \
+              "FROM posts WHERE job_date >= ?"
+        args: list = [time.time() - days * 86400]
+        if country:
+            sql += " AND country = ?"
+            args.append(country)
+        if category:
+            sql += " AND category = ?"
+            args.append(category)
+        cols = ("company", "title", "url", "locations", "country", "category", "sponsorship", "job_date")
+        return [dict(zip(cols, row)) for row in self.db.execute(sql + " ORDER BY job_date DESC", args)]
 
     # ---------------------------------------------------------------- sources
 

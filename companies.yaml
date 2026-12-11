@@ -1,6 +1,6 @@
 # Job sources the bot checks. One line per company board or community list.
 # Platforms: greenhouse / lever / ashby / smartrecruiters (slug), workday (tenant, host, site),
-# github (category, url), and Big Tech sites (just name + platform).
+# icims (host), github (category, url), and Big Tech sites (just name + platform).
 # To pause a source without deleting it, add `disabled: true`.
 
 # --- Community lists (cover many companies not listed below) ---
@@ -231,3 +231,46 @@
 - {name: "Workday", platform: workday, tenant: "workday", host: wd5, site: "Workday"}
 - {name: "Zebra Technologies", platform: workday, tenant: "zebra", host: wd501, site: "zebra_Careers"}
 - {name: "Zendesk", platform: workday, tenant: "zendesk", host: wd1, site: "zendesk"}
+
+# --- iCIMS (40) ---
+# Defense contractors (clearance = US citizens only) and non-tech employers were left out on purpose.
+- {name: "AMD Canada", platform: icims, host: "canadacareers-amd.icims.com"}
+- {name: "Bridgenext (Canada)", platform: icims, host: "cancareers-bridgenext.icims.com"}
+- {name: "Gildan Activewear", platform: icims, host: "careers-gildan.icims.com"}
+- {name: "Global Excel Management", platform: icims, host: "careers-globalexcel.icims.com"}
+- {name: "InnovMetric Software", platform: icims, host: "careers-innovmetric.icims.com"}
+- {name: "Kinaxis", platform: icims, host: "careers-kinaxis.icims.com"}
+- {name: "Kinaxis (secondary portal)", platform: icims, host: "jobs-kinaxis.icims.com"}
+- {name: "Mackenzie Investments", platform: icims, host: "careersen-mackenzieinvestments.icims.com"}
+- {name: "Manitoba Public Insurance", platform: icims, host: "careers-mpi.icims.com"}
+- {name: "NovAtel (Hexagon Autonomy & Positioning)", platform: icims, host: "careers-hexagonpositioning.icims.com"}
+- {name: "Analysis Group (Data Science)", platform: icims, host: "datasciencecareers-analysisgroup.icims.com"}
+- {name: "Applied Systems", platform: icims, host: "careers-appliedsystems.icims.com"}
+- {name: "Blackhawk Network", platform: icims, host: "careers-blackhawknetwork.icims.com"}
+- {name: "Canon (US)", platform: icims, host: "external-canoncareers.icims.com"}
+- {name: "Charles Schwab", platform: icims, host: "career-schwab.icims.com"}
+- {name: "Cotiviti", platform: icims, host: "careers-cotiviti.icims.com"}
+- {name: "Docusign", platform: icims, host: "hubcareers-docusign.icims.com"}
+- {name: "HERE Technologies", platform: icims, host: "careers-here.icims.com"}
+- {name: "HealthEdge", platform: icims, host: "careers-healthedge.icims.com"}
+- {name: "IDEMIA North America", platform: icims, host: "uscareers-idemia.icims.com"}
+- {name: "Intercontinental Exchange (ICE)", platform: icims, host: "careers-ice.icims.com"}
+- {name: "Iridium", platform: icims, host: "careers-iridium.icims.com"}
+- {name: "Lennox International (US)", platform: icims, host: "uscareers-lennox.icims.com"}
+- {name: "Liberty Mutual (Campus)", platform: icims, host: "campus-libertymutual.icims.com"}
+- {name: "MSCI", platform: icims, host: "uscareers-msci.icims.com"}
+- {name: "Persistent Systems", platform: icims, host: "careers-persistentsystems.icims.com"}
+- {name: "Quest Software", platform: icims, host: "careers-quest.icims.com"}
+- {name: "Rambus", platform: icims, host: "careers-rambus.icims.com"}
+- {name: "SAS", platform: icims, host: "careers-sas.icims.com"}
+- {name: "SAS (JMP/Ideas)", platform: icims, host: "ideas-sas.icims.com"}
+- {name: "SRI International", platform: icims, host: "careers-sri.icims.com"}
+- {name: "Shure", platform: icims, host: "careersus-shure.icims.com"}
+- {name: "Stifel", platform: icims, host: "careers-stifel.icims.com"}
+- {name: "StoneX", platform: icims, host: "careers-stonex.icims.com"}
+- {name: "Susquehanna International Group (SIG)", platform: icims, host: "careers-sig.icims.com"}
+- {name: "TDS Telecom", platform: icims, host: "external-telecom-teldta.icims.com"}
+- {name: "W. R. Berkley", platform: icims, host: "careers-berkley.icims.com"}
+- {name: "Waters Corporation", platform: icims, host: "uscareers-waters.icims.com"}
+- {name: "Western & Southern Financial Group", platform: icims, host: "careers-westernsouthern.icims.com"}
+- {name: "Wipfli", platform: icims, host: "careers-wipfli.icims.com"}

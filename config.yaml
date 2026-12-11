@@ -1,7 +1,8 @@
 # Job bot settings. Webhook URLs go in .env, not here.
 
-# Which countries' jobs to post. US jobs are also screened for visa sponsorship.
-countries: [CA, US]
+# Which countries' jobs to post. US jobs are screened for visa sponsorship; UK jobs only for
+# citizenship/clearance (Canadians can use the Youth Mobility visa, no sponsor needed).
+countries: [CA, US, UK]
 
 # Discord role to ping for each channel (Developer Mode -> right-click role -> Copy Role ID).
 # Leave blank for no ping. The role must allow "anyone to @mention this role".
@@ -30,13 +31,14 @@ intervals:
   ibm: 10
 
 # US jobs and visa sponsorship:
-#   drop_no = skip US postings that say they won't sponsor a visa or need citizenship/clearance (default)
-#   off     = post US jobs without checking
+#   drop_no = skip US postings that say they won't sponsor a visa or need citizenship/clearance,
+#             and UK postings that need citizenship/clearance (default)
+#   off     = post US and UK jobs without checking
 us_sponsorship: drop_no
 
 # How many sources of one platform are checked at the same time.
 concurrency:
-  workday: 2       # per Workday server cluster (wd1, wd3, ...); clusters run side by side
+  workday: 1       # per Workday server cluster (wd1, wd3, ...); clusters run side by side
   smartrecruiters: 3
   icims: 2         # all iCIMS sites share one limit
 

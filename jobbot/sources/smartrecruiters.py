@@ -9,13 +9,13 @@ Big employers (Bosch ~5000 postings) are filtered server-side by country to keep
 number of pages small.
 
 Config entry: {"name": "Bosch", "platform": "smartrecruiters", "slug": "BoschGroup"}
-Optional "countries": ["ca", "us"] (default); [] fetches every country.
+Optional "countries": ["ca", "us", "gb"] (default); [] fetches every country.
 """
 
 from ..models import Job, get_json, html_to_text, parse_time
 
 NAME = "smartrecruiters"
-COUNTRY = {"ca": "Canada", "us": "USA"}
+COUNTRY = {"ca": "Canada", "us": "USA", "gb": "UK"}
 PAGE = 100          # API maximum
 MAX_JOBS = 2000     # per country, as a safety cap on pagination
 
@@ -50,7 +50,7 @@ async def _postings(session, company_id, country):
 async def fetch(session, entry):
     company_id = entry["slug"]
     jobs: dict[str, Job] = {}
-    for country in entry.get("countries", ["ca", "us"]) or [None]:
+    for country in entry.get("countries", ["ca", "us", "gb"]) or [None]:
         async for j in _postings(session, company_id, country):
             loc = j.get("location") or {}
             text = _location(loc)

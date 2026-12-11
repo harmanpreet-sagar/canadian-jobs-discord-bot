@@ -41,3 +41,18 @@ def test_normalize_location():
     assert normalize_location("CA-ON-Toronto") == "Toronto, ON, Canada"
     assert normalize_location("US-Remote") == "Remote, USA"
     assert normalize_location("Toronto") == "Toronto"
+
+
+def test_fields_in_additional_list():
+    # Some sites (e.g. General Dynamics, Docusign) list location in <dt>/<dd> pairs and may omit the date.
+    card = """<li class="iCIMS_JobCardItem"><div class="col-xs-12 title">
+      <a href="https://careers-x.icims.com/jobs/89952/slug/job?in_iframe=1" class="iCIMS_Anchor"
+         title="89952 - Software Test Engineering Intern"><h3>Software Test Engineering Intern</h3></a></div>
+      <dl class="iCIMS_JobHeaderGroup"><div class="iCIMS_JobHeaderTag">
+        <dt class="iCIMS_JobHeaderField">ID</dt><dd class="iCIMS_JobHeaderData"><span> 2026-89952</span></dd></div>
+      <div class="iCIMS_JobHeaderTag"><dt class="iCIMS_JobHeaderField"><span class="glyphicons"></span>
+        <span class="sr-only field-label">Job Location</span> </dt>
+        <dd class="iCIMS_JobHeaderData"><span > US-MA-Dedham</span> </dd></div></dl></li>"""
+    jobs, _ = parse_search_page(card, "careers-x.icims.com", "X")
+    assert jobs[0].locations == ["Dedham, MA, USA"]
+    assert jobs[0].posted_at is None and jobs[0].extra["needs_detail"]

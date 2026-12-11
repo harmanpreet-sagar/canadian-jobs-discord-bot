@@ -26,22 +26,28 @@ from datetime import datetime, timezone
 import aiohttp
 
 from ..filters import job_level
-from ..models import USER_AGENT, FetchError, Job, html_to_text, parse_time
+from ..models import USER_AGENT, FetchError, Job, RateLimited, html_to_text, parse_time
 
 NAME = "icims"
 QUERIES = ["intern", "co-op", "new grad", "graduate", "student"]
 MAX_PAGES = 5      # safety cap per query
 PAUSE = 0.5        # seconds between requests to the same site
 
-COUNTRIES = {"CA": "Canada", "US": "USA"}
+COUNTRIES = {"CA": "Canada", "US": "USA", "GB": "UK", "UK": "UK"}
 
 # Pieces of the search results page.
 _CARD_SPLIT = re.compile(r'<li[^>]*class="[^"]*iCIMS_JobCardItem')
 _JOB_LINK = re.compile(r'href="(https?://[^"]+?/jobs/(\d+)/[^"]*?)"', re.I)
 _TITLE_ATTR = re.compile(r'title="\d+\s*-\s*([^"]+)"')
 _H3 = re.compile(r"<h3[^>]*>(.*?)</h3>", re.S)
-_LOCATION = re.compile(r"Job Locations?</span>\s*<span[^>]*>(.*?)</span>", re.S | re.I)
-_POSTED = re.compile(r'title="(\d{1,2}/\d{1,2}/\d{4} \d{1,2}:\d{2} [AP]M)"')
+# Cards show fields as label/value pairs, either in the header
+#   <span class="sr-only field-label">Job Locations</span> <span>CA-ON-Toronto</span>
+# or in an "additional fields" list
+#   <dt class="iCIMS_JobHeaderField">... Location ...</dt> <dd ...><span>CA-ON-Toronto</span>
+_HEADER_FIELD = re.compile(r'field-label">([^<]+)</span>\s*(</?(?:span|dt)[^>]*>.*?)</(?:span|dd)>', re.S)
+_LIST_FIELD = re.compile(r"<dt[^>]*iCIMS_JobHeaderField[^>]*>(.*?)</dt>\s*<dd[^>]*>(.*?)</dd>", re.S)
+LOCATION_LABELS = {"job locations", "job location", "locations", "location", "city"}
+_POSTED = re.compile(r"(\d{1,2}/\d{1,2}/\d{4} \d{1,2}:\d{2} [AP]M)")
 _PAGES = re.compile(r"of\s+(\d+)\s*,\s*Current Page", re.I)
 _LD_JSON = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 
@@ -82,6 +88,16 @@ def _posted(text: str | None) -> datetime | None:
         return None
 
 
+def _card_fields(chunk: str) -> dict[str, str]:
+    """Collect a card's label -> value pairs (labels lower-cased)."""
+    fields = {}
+    for label, value in _LIST_FIELD.findall(chunk) + _HEADER_FIELD.findall(chunk):
+        label = html_to_text(label).strip().lower()
+        if label and label not in fields:
+            fields[label] = value
+    return fields
+
+
 def parse_search_page(page: str, host: str, company: str) -> tuple[list[Job], int]:
     """Return (jobs on this page, total page count)."""
     jobs: dict[str, Job] = {}
@@ -98,15 +114,17 @@ def parse_search_page(page: str, host: str, company: str) -> tuple[list[Job], in
             continue
         title_m = _TITLE_ATTR.search(chunk) or _H3.search(chunk)
         title = html_to_text(title_m.group(1)) if title_m else ""
-        loc_m = _LOCATION.search(chunk)
-        locations = _split_locations(loc_m.group(1)) if loc_m else []
-        date_m = _POSTED.search(chunk)
+        fields = _card_fields(chunk)
+        loc_raw = next((fields[l] for l in LOCATION_LABELS if l in fields), "")
+        locations = _split_locations(loc_raw)
+        date_m = _POSTED.search(fields.get("posted date", ""))
         jobs[job_id] = Job(
             source=NAME, company=company, job_id=job_id, title=title,
             url=f"https://{host}/jobs/{job_id}/job", locations=locations,
             posted_at=_posted(date_m.group(1) if date_m else None),
             remote=any("remote" in l.lower() for l in locations),
-            extra={"needs_detail": not locations},
+            # No location or date on the card: read them from the job page when it looks relevant.
+            extra={"needs_detail": not locations or not date_m},
         )
     pages_m = _PAGES.search(page)
     return list(jobs.values()), int(pages_m.group(1)) if pages_m else 1
@@ -116,6 +134,8 @@ async def _get_html(session: aiohttp.ClientSession, url: str, params: dict | Non
     try:
         async with session.get(url, params=params, headers={"User-Agent": USER_AGENT},
                                timeout=aiohttp.ClientTimeout(total=30)) as r:
+            if r.status == 429:
+                raise RateLimited(f"HTTP 429 from {url}")
             if r.status != 200:
                 raise FetchError(f"HTTP {r.status} from {url}")
             return await r.text()
@@ -145,6 +165,8 @@ async def fetch(session, entry):
             # Keyword search is fuzzy, so keep paging only while results still look entry level.
             if page + 1 >= total_pages or not any(job_level(j.title) for j in jobs):
                 break
+    if isinstance(error, RateLimited) and not found:
+        raise error
     if error and not found:
         raise FetchError(f"iCIMS search failed for {entry['name']}: {error}")
     return list(found.values())

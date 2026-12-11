@@ -30,7 +30,7 @@ RESULTS_URL = "https://www.google.com/about/careers/applications/jobs/results"
 JOB_URL = RESULTS_URL + "/{id}-{slug}"
 PAGE_SIZE = 20
 MAX_PAGES = 10
-LOCATIONS = ["Canada", "United States"]
+LOCATIONS = ["Canada", "United States", "United Kingdom"]
 
 # Level filters are the most precise; keyword searches catch postings whose
 # level is tagged differently (e.g. "MID" new-grad PhD roles).

@@ -33,12 +33,12 @@ PAGE_SIZE = 10            # fixed by the API
 REQUEST_DELAY = 6.0       # seconds between requests to stay under the rate limit
 RETRIES = 4               # get_json backoff: 2+4+8+16 s on 429
 
-LOCATIONS = ["United States", "Canada"]
+LOCATIONS = ["United States", "Canada", "United Kingdom"]
 # query -> max pages. "intern" is precise and can have many hits; the others
 # are fuzzy, so only their top (most relevant) pages are worth reading.
 QUERIES = {"intern": 10, "co-op": 3, "new grad": 3, "university": 3, "early career": 3}
 
-COUNTRY_NAMES = {"US": "USA", "CA": "Canada"}
+COUNTRY_NAMES = {"US": "USA", "CA": "Canada", "GB": "UK"}
 
 _lock = asyncio.Lock()   # serialise requests across concurrent callers
 
