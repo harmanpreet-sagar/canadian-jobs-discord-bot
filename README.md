@@ -8,7 +8,7 @@
 
 JobBot watches public job boards and posts new **tech internship/co-op and new-grad roles** in **Canada**, the **US** and the **UK** to a private Discord server, usually within minutes of them being published.
 
-To install and run it, see **[SETUP.md](SETUP.md)**. The project's website lives in [`site/`](site/): plain HTML and CSS, deployed on Vercel with `site` as the project's root directory.
+To install and run it, see **[SETUP.md](SETUP.md)**. The project's website is **<https://jobbot-ca.vercel.app>**. Its source lives in [`site/`](site/): plain HTML and CSS, deployed on Vercel with `site` as the project's root directory.
 
 ---
 
