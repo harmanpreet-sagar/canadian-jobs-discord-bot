@@ -17,7 +17,7 @@ intervals:
   lever: 5
   ashby: 5
   smartrecruiters: 10
-  workday: 15     # ~70 companies x up to 24 searches each, so checked less often
+  workday: 15     # ~70 companies, several searches each, so checked less often
   github: 15
   frogg: 15
   amazon: 10
@@ -35,7 +35,7 @@ us_sponsorship: drop_no
 
 # How many sources of one platform are checked at the same time.
 concurrency:
-  workday: 3
+  workday: 2       # per Workday server cluster (wd1, wd3, ...); clusters run side by side
   smartrecruiters: 3
 
 # On first sight of a company, post jobs from the last N days (0 = post nothing, just remember them).

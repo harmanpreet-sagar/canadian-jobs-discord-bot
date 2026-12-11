@@ -1,0 +1,369 @@
+2026-12-11 01:33:30 INFO    [status] Γ£à Job bot started: watching 214 sources.
+2026-12-11 01:33:30 INFO    Seeded frogg:Frogg Canadian Internships:https://raw.githubusercontent.com/seun-ipaye/frogg-canadian-internships/main/listings.json with 316 existing jobs
+2026-12-11 01:33:30 INFO    frogg: checked 1 sources in 0s
+2026-12-11 01:33:30 INFO    Seeded ashby:Benevity:benevity with 29 existing jobs
+2026-12-11 01:33:30 INFO    Seeded ashby:Amplitude:amplitude with 53 existing jobs
+2026-12-11 01:33:30 INFO    Seeded ashby:Cerebras:cerebras with 112 existing jobs
+2026-12-11 01:33:30 INFO    Seeded ashby:Clearco:clearco with 3 existing jobs
+2026-12-11 01:33:30 INFO    Seeded greenhouse:Alayacare:alayacare with 26 existing jobs
+2026-12-11 01:33:31 INFO    Seeded ashby:Cohere:cohere with 110 existing jobs
+2026-12-11 01:33:31 INFO    Seeded ashby:ClickUp:clickup with 50 existing jobs
+2026-12-11 01:33:31 INFO    Seeded ashby:Cribl:cribl with 74 existing jobs
+2026-12-11 01:33:31 INFO    Seeded github:SimplifyJobs Internships:https://raw.githubusercontent.com/SimplifyJobs/Summer2026-Internships/dev/.github/scripts/listings.json with 5038 existing jobs
+2026-12-11 01:33:31 INFO    Seeded ashby:Docebo:docebo with 39 existing jobs
+2026-12-11 01:33:31 INFO    Seeded smartrecruiters:Hootsuite:hootsuite with 4 existing jobs
+2026-12-11 01:33:31 INFO    Seeded ashby:Felix Health:felix with 12 existing jobs
+2026-12-11 01:33:31 INFO    Seeded lever:Achievers:achievers with 15 existing jobs
+2026-12-11 01:33:31 INFO    Seeded lever:Kepler:kepler with 15 existing jobs
+2026-12-11 01:33:31 INFO    Seeded lever:Fullscript:fullscript with 12 existing jobs
+2026-12-11 01:33:31 INFO    [dry run] internship | Nokia | Quantum Information Research Intern | New Providence, NJ | unknown | https://fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/42688
+2026-12-11 01:33:31 INFO    Posted [internship] Nokia - Quantum Information Research Intern
+2026-12-11 01:33:31 INFO    [dry run] internship | Universal Health Services | Software Engineer Intern | King of Prussia, PA | unknown | https://jobs.uhsinc.com/jobs/399372?icims=1&lang=en-us
+2026-12-11 01:33:31 INFO    Posted [internship] Universal Health Services - Software Engineer Intern
+2026-12-11 01:33:31 INFO    [dry run] internship | Sphere Entertainment Co. | Technology Operations Graduate Student Associate Intern | Burbank, CA | unknown | https://www.sphereentertainmentco.com/job/5321548007?gh_jid=5321548007
+2026-12-11 01:33:31 INFO    Posted [internship] Sphere Entertainment Co. - Technology Operations Graduate Student Associate Intern
+2026-12-11 01:33:31 INFO    [dry run] internship | Rivian | Data Analytics Intern | Champaign, IL | unknown | https://careers.rivian.com/jobs/41266?icims=1&lang=en-us
+2026-12-11 01:33:31 INFO    Posted [internship] Rivian - Data Analytics Intern
+2026-12-11 01:33:31 INFO    [dry run] internship | Smartsheet | Software Engineer Intern - Resource Management Team | Bellevue, WA | unknown | https://job-boards.greenhouse.io/smartsheetjobads/jobs/8473930
+2026-12-11 01:33:31 INFO    Posted [internship] Smartsheet - Software Engineer Intern - Resource Management Team
+2026-12-11 01:33:31 INFO    [dry run] internship | Legend Biotech | Data Science, Omics Intern | Somerset County, NJ | unknown | https://job-boards.greenhouse.io/legendcareers/jobs/4762567005
+2026-12-11 01:33:31 INFO    Posted [internship] Legend Biotech - Data Science, Omics Intern
+2026-12-11 01:33:31 INFO    [dry run] internship | Legend Biotech | Master Data Management & Governance Intern | Raritan, NJ | unknown | https://job-boards.greenhouse.io/legendcareers/jobs/4762592005
+2026-12-11 01:33:31 INFO    Posted [internship] Legend Biotech - Master Data Management & Governance Intern
+2026-12-11 01:33:31 INFO    [dry run] internship | Legend Biotech | Process Data Analyst Intern | Somerset County, NJ | unknown | https://job-boards.greenhouse.io/legendcareers/jobs/4762662005
+2026-12-11 01:33:31 INFO    Posted [internship] Legend Biotech - Process Data Analyst Intern
+2026-12-11 01:33:31 INFO    [dry run] internship | Bosch Home Comfort | AI Integration Intern | Albion, IN | unknown | https://jobs.smartrecruiters.com/BoschGroup/744000166533729
+2026-12-11 01:33:31 INFO    Posted [internship] Bosch Home Comfort - AI Integration Intern
+2026-12-11 01:33:31 INFO    [dry run] internship | Bosch Home Comfort | Motorsport Engineering Intern | Farmington Hills, MI | unknown | https://jobs.smartrecruiters.com/BoschGroup/744000166537239
+2026-12-11 01:33:31 INFO    Posted [internship] Bosch Home Comfort - Motorsport Engineering Intern
+2026-12-11 01:33:31 INFO    [dry run] internship | Samsung Research America | Software Engineer Intern - Knox Security | Mountain View, CA | unknown | https://job-boards.greenhouse.io/samsungresearchamericainternship/jobs/8976875002
+2026-12-11 01:33:31 INFO    Posted [internship] Samsung Research America - Software Engineer Intern - Knox Security
+2026-12-11 01:33:31 INFO    [dry run] internship | Waymo | Vehicle Dynamics Modeling and Simulation Intern - MS/PhD | Mountain View, CA | unknown | https://careers.withwaymo.com/jobs?gh_jid=8471060
+2026-12-11 01:33:31 INFO    Posted [internship] Waymo - Vehicle Dynamics Modeling and Simulation Intern - MS/PhD
+2026-12-11 01:33:31 INFO    [dry run] internship | Tactile Medical | Integration Engineer Intern | Minneapolis, MN | unknown | https://job-boards.greenhouse.io/tactilemedical/jobs/4547461009
+2026-12-11 01:33:31 INFO    Posted [internship] Tactile Medical - Integration Engineer Intern
+2026-12-11 01:33:31 INFO    [dry run] internship | Microsoft | Research Intern - Compiler and Runtime Optimization of LLM Inference | Redmond, WA; Mountain View, CA | unknown | https://apply.careers.microsoft.com/careers/job/1970393557132582
+2026-12-11 01:33:31 INFO    Posted [internship] Microsoft - Research Intern - Compiler and Runtime Optimization of LLM Inference
+2026-12-11 01:33:31 INFO    [dry run] internship | Southwest Power Pool | IT Corporate Applications Internship - Programmer/Developer | Little Rock, AR | unknown | https://recruiting2.ultipro.com/SOU1052SPPI/JobBoard/bc99b5f0-ed6b-436e-b545-2196af0704de/OpportunityDetail?opportunityId=5b0ef600-f486-46f5-a3b7-63cc9cd62ea0
+2026-12-11 01:33:31 INFO    Posted [internship] Southwest Power Pool - IT Corporate Applications Internship - Programmer/Developer
+2026-12-11 01:33:31 INFO    [dry run] internship | John Deere | Student Data Science and Engineering Intern - Data Science and Engineering | Urbandale, IA; Ames, IA | unknown | https://johndeere.eightfold.ai/careers/job/137484901046
+2026-12-11 01:33:31 INFO    Posted [internship] John Deere - Student Data Science and Engineering Intern - Data Science and Engineering
+2026-12-11 01:33:31 INFO    [dry run] internship | IDEMIA | Full Stack Software Engineer Intern | Eden Prairie, MN | unknown | https://uscareers-idemia.icims.com/jobs/8707/job?mobile=true&needsRedirect=false
+2026-12-11 01:33:31 INFO    Posted [internship] IDEMIA - Full Stack Software Engineer Intern
+2026-12-11 01:33:31 INFO    [dry run] internship | Texas Instruments | Analog IC Design Engineer Intern - AI/ML | Dallas, TX | unknown | https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020320
+2026-12-11 01:33:31 INFO    Posted [internship] Texas Instruments - Analog IC Design Engineer Intern - AI/ML
+2026-12-11 01:33:31 INFO    [dry run] internship | Synopsys | Hardware-Assisted Verification & Agentic AI Intern | Sunnyvale, CA | unknown | https://synopsys.avature.net/careers/JobDetail/20029
+2026-12-11 01:33:31 INFO    Posted [internship] Synopsys - Hardware-Assisted Verification & Agentic AI Intern
+2026-12-11 01:33:31 INFO    [dry run] internship | Amazon | Applied Scientist Intern | Seattle, WA | unknown | https://amazon.jobs/en/jobs/10597127/2027-applied-scientist-intern-phd-student-science-recruiting
+2026-12-11 01:33:31 INFO    Posted [internship] Amazon - Applied Scientist Intern
+2026-12-11 01:33:31 INFO    [dry run] internship | Pacific Northwest National Laboratory | Post Bachelors Research Associate Intern - Embedded Systems Engineer | Richland, WA | unknown | https://careers.pnnl.gov/jobs/12133?icims=1&lang=en-us
+2026-12-11 01:33:31 INFO    Posted [internship] Pacific Northwest National Laboratory - Post Bachelors Research Associate Intern - Embedded Systems Engineer
+2026-12-11 01:33:31 INFO    [dry run] internship | Richmond National | Data Intern - IT Department | Glen Allen, VA | unknown | https://richmondnationalservices.applytojob.com/apply/J4Hlwr0SLW/IT-Data-Internship
+2026-12-11 01:33:31 INFO    Posted [internship] Richmond National - Data Intern - IT Department
+2026-12-11 01:33:31 INFO    [dry run] internship | UntilLabs | Hardware Intern - Instrument Fabrication | California | unknown | https://jobs.lever.co/until/42ef2e0b-9320-40f6-80fd-dfd87bb90d46/apply
+2026-12-11 01:33:31 INFO    Posted [internship] UntilLabs - Hardware Intern - Instrument Fabrication
+2026-12-11 01:33:31 INFO    [dry run] internship | Hyundai Motor Company | Network/Electrical Validation Engineer Intern | Superior Township, MI | unknown | https://careers-americas.hyundai.com/hatci/job/Superior-Charter-Township-NetworkElectrical-Validation-Engineering-Intern-(Internship-Summer-2027)-MI-48198/1457637500/?ats=successfactors
+2026-12-11 01:33:31 INFO    Posted [internship] Hyundai Motor Company - Network/Electrical Validation Engineer Intern
+2026-12-11 01:33:31 INFO    [dry run] internship | Hyundai Motor Company | ADAS Perception & Machine Learning Engineering Intern | Superior Township, MI | unknown | https://careers-americas.hyundai.com/hatci/job/Superior-Charter-Township-ADAS-Perception-&-ML-Engineering-Intern-(Internship-Summer-2027)-MI-48198/1457639300/?ats=successfactors
+2026-12-11 01:33:31 INFO    Posted [internship] Hyundai Motor Company - ADAS Perception & Machine Learning Engineering Intern
+2026-12-11 01:33:31 INFO    [dry run] internship | Ascension | Data Science Intern | Remote in USA | unknown | https://jobs.ascension.org/us/en/job/38800
+2026-12-11 01:33:31 INFO    Posted [internship] Ascension - Data Science Intern
+2026-12-11 01:33:31 INFO    [dry run] internship | Lucid Motors | ADAS Product Benchmarking & Analytics Intern | Newark, CA | unknown | https://lucidmotors.com/careers/search/5290782007?gh_jid=5290782007
+2026-12-11 01:33:31 INFO    Posted [internship] Lucid Motors - ADAS Product Benchmarking & Analytics Intern
+2026-12-11 01:33:31 INFO    [dry run] internship | Ralliant | Silicon Photonics Engineer Intern | Beaverton, OR | unknown | https://ibwujb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/11317
+2026-12-11 01:33:31 INFO    Posted [internship] Ralliant - Silicon Photonics Engineer Intern
+2026-12-11 01:33:31 INFO    [dry run] internship | Ralliant | Quantum Sensing Engineer Intern - Summer 2027 | Beaverton, OR; Boulder, CO | unknown | https://ibwujb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/11316
+2026-12-11 01:33:31 INFO    Posted [internship] Ralliant - Quantum Sensing Engineer Intern - Summer 2027
+2026-12-11 01:33:31 INFO    [dry run] internship | Hologic | Software Engineer Co-op | Marlborough, MA | unknown | https://ebwb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/12957
+2026-12-11 01:33:31 INFO    Posted [internship] Hologic - Software Engineer Co-op
+2026-12-11 01:33:31 INFO    [dry run] internship | Synopsys | Technical Engineering Intern | Sunnyvale, CA | unknown | https://synopsys.avature.net/careers/JobDetail/20003
+2026-12-11 01:33:31 INFO    Posted [internship] Synopsys - Technical Engineering Intern
+2026-12-11 01:33:31 INFO    [dry run] internship | BioMarin | Data Management Science Intern | Remote in USA | unknown | https://jobs.jobvite.com/biomarin/job/oFHcBfwT?nl=1&nl=1&fr=false
+2026-12-11 01:33:31 INFO    Posted [internship] BioMarin - Data Management Science Intern
+2026-12-11 01:33:31 INFO    [dry run] internship | Amazon | ASIC Engineer Intern | Austin, TX; Redmond, WA | unknown | https://amazon.jobs/en/jobs/10626600/application-specific-integrated-circut-asic-engineer-intern-summer-2027-project-leo
+2026-12-11 01:33:31 INFO    Posted [internship] Amazon - ASIC Engineer Intern
+2026-12-11 01:33:31 INFO    Seeded ibm:IBM: with 178 existing jobs
+2026-12-11 01:33:31 INFO    Seeded lever:Equitable Bank:eqbank with 65 existing jobs
+2026-12-11 01:33:31 INFO    Seeded ashby:1Password:1password with 67 existing jobs
+2026-12-11 01:33:31 INFO    Seeded ashby:Docker:docker with 39 existing jobs
+2026-12-11 01:33:31 INFO    ibm: checked 1 sources in 1s
+2026-12-11 01:33:31 INFO    Seeded smartrecruiters:Ubisoft:Ubisoft2 with 103 existing jobs
+2026-12-11 01:33:31 INFO    Seeded greenhouse:Airbnb:airbnb with 178 existing jobs
+2026-12-11 01:33:32 INFO    Seeded greenhouse:Affirm:affirm with 219 existing jobs
+2026-12-11 01:33:32 INFO    Seeded greenhouse:Adyen:adyen with 234 existing jobs
+2026-12-11 01:33:32 INFO    Seeded ashby:Hopper:hopper with 44 existing jobs
+2026-12-11 01:33:32 INFO    Seeded ashby:Float:float with 20 existing jobs
+2026-12-11 01:33:32 INFO    Seeded lever:Plooto:plooto with 4 existing jobs
+2026-12-11 01:33:32 INFO    Seeded lever:Magnet Forensics:magnetforensics with 30 existing jobs
+2026-12-11 01:33:32 INFO    Seeded github:SimplifyJobs New Grad:https://raw.githubusercontent.com/SimplifyJobs/New-Grad-Positions/dev/.github/scripts/listings.json with 3053 existing jobs
+2026-12-11 01:33:32 INFO    Seeded ashby:Jobber:jobber with 43 existing jobs
+2026-12-11 01:33:32 INFO    Seeded lever:Match Group:matchgroup with 73 existing jobs
+2026-12-11 01:33:32 INFO    Seeded lever:PointClickCare:pointclickcare with 81 existing jobs
+2026-12-11 01:33:32 INFO    Seeded ashby:Kindred:kindred with 4 existing jobs
+2026-12-11 01:33:32 INFO    [dry run] newgrad | Visionist | Applied AI Engineer | Columbia, MD | unknown | https://jobs.jobvite.com/visionist/job/oGHbBfwT?nl=1&nl=1&fr=false
+2026-12-11 01:33:32 INFO    Posted [newgrad] Visionist - Applied AI Engineer
+2026-12-11 01:33:32 INFO    [dry run] newgrad | NielsenIQ | Insights Analyst | Ohio | unknown | https://jobs.smartrecruiters.com/NielsenIQ/744000166501970
+2026-12-11 01:33:32 INFO    Posted [newgrad] NielsenIQ - Insights Analyst
+2026-12-11 01:33:32 INFO    [dry run] newgrad | Alarm.com | RMA Hardware Technician | Liberty Lake, WA | unknown | https://job-boards.greenhouse.io/alarmcom/jobs/8924333002
+2026-12-11 01:33:32 INFO    Posted [newgrad] Alarm.com - RMA Hardware Technician
+2026-12-11 01:33:32 INFO    [dry run] newgrad | neurohire.ai | AI Application Developer | Toronto, ON, Canada |  | https://apply.workable.com/neurohire-dot-a-i/j/34AE2A6045/apply
+2026-12-11 01:33:32 INFO    Posted [newgrad] neurohire.ai - AI Application Developer
+2026-12-11 01:33:32 INFO    [dry run] newgrad | Ursa Major | Software Engineer - Additive Manufacturing | Youngstown, OH | unknown | https://ursamajor.com/careers/?gh_jid=4762627005
+2026-12-11 01:33:32 INFO    Posted [newgrad] Ursa Major - Software Engineer - Additive Manufacturing
+2026-12-11 01:33:32 INFO    [dry run] newgrad | Microsoft | Software Engineer - Engineering Operations | United States | unknown | https://apply.careers.microsoft.com/careers/job/1970393557113270
+2026-12-11 01:33:32 INFO    Posted [newgrad] Microsoft - Software Engineer - Engineering Operations
+2026-12-11 01:33:32 INFO    [dry run] newgrad | CTDI | Assistant Tech | Flower Mound, TX | unknown | https://recruiting.ultipro.com/COM1019CTDI1/JobBoard/ab728dae-48cf-43af-8869-6b591e5d9495/OpportunityDetail?opportunityId=05ad4723-b59e-4911-aa4e-5ee21df8ef70
+2026-12-11 01:33:32 INFO    Posted [newgrad] CTDI - Assistant Tech
+2026-12-11 01:33:32 INFO    [dry run] newgrad | Gauntlet Networks | Quant Developer ΓÇô Early Career | SF; LA |  | https://jobs.lever.co/gauntlet/978063ac-f71a-4bfa-973a-4de0c65ec344/apply
+2026-12-11 01:33:32 INFO    Posted [newgrad] Gauntlet Networks - Quant Developer ΓÇô Early Career
+2026-12-11 01:33:32 INFO    [dry run] newgrad | Amazon | Software Development Engineer - Robotics Manipulation and Automation | Seattle, WA; North Reading, MA | unknown | https://amazon.jobs/en/jobs/10625889/software-development-engineer-robotics-manipulation-and-automation-2027
+2026-12-11 01:33:32 INFO    Posted [newgrad] Amazon - Software Development Engineer - Robotics Manipulation and Automation
+2026-12-11 01:33:32 INFO    [dry run] newgrad | Mayo Clinic | Associate AI/ML Engineer | Rochester, MN | unknown | https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/390863
+2026-12-11 01:33:32 INFO    Posted [newgrad] Mayo Clinic - Associate AI/ML Engineer
+2026-12-11 01:33:32 INFO    [dry run] newgrad | Qualcomm | Next-Gen High-Speed HBM - LPDDR Memory Controller ASIC Digital Design Engineer - ASIC Engineering | San Diego, CA | unknown | https://qualcomm.eightfold.ai/careers/job/446722476244
+2026-12-11 01:33:32 INFO    Posted [newgrad] Qualcomm - Next-Gen High-Speed HBM - LPDDR Memory Controller ASIC Digital Design Engineer - ASIC Engineering
+2026-12-11 01:33:32 INFO    [dry run] newgrad | Qualcomm | IPS Hardware Support Engineering Technician | San Diego, CA | unknown | https://qualcomm.eightfold.ai/careers/job/446722597237
+2026-12-11 01:33:32 INFO    Posted [newgrad] Qualcomm - IPS Hardware Support Engineering Technician
+2026-12-11 01:33:32 INFO    [dry run] newgrad | FanDuel | Commercial Analyst | NYC | unknown | https://boards.greenhouse.io/embed/job_app?token=8412171
+2026-12-11 01:33:32 INFO    Posted [newgrad] FanDuel - Commercial Analyst
+2026-12-11 01:33:32 INFO    [dry run] newgrad | Internet Brands | Associate AI Software Engineer | El Segundo, CA | unknown | https://jobs.jobvite.com/internetbrands/job/oLz8AfwM?nl=1&nl=1&fr=false
+2026-12-11 01:33:32 INFO    Posted [newgrad] Internet Brands - Associate AI Software Engineer
+2026-12-11 01:33:32 INFO    [dry run] newgrad | Intuit | Full-Stack Software Developer 1 | Toronto, ON, Canada |  | https://jobs.intuit.com/job/toronto/software-developer-1-turbotax-canada/27595/104435986688
+2026-12-11 01:33:32 INFO    Posted [newgrad] Intuit - Full-Stack Software Developer 1
+2026-12-11 01:33:32 INFO    [dry run] newgrad | Apple | AR/VR Applications Engineer - VisionOS Spatial Media - Vision Products Software | Sunnyvale, CA | unknown | https://jobs.apple.com/en-us/details/200698930
+2026-12-11 01:33:32 INFO    Posted [newgrad] Apple - AR/VR Applications Engineer - VisionOS Spatial Media - Vision Products Software
+2026-12-11 01:33:32 INFO    [dry run] newgrad | Roblox | Data Scientist PhD Early Career - Economy | San Mateo, CA | unknown | https://careers.roblox.com/jobs/8379556?gh_jid=8379556
+2026-12-11 01:33:32 INFO    Posted [newgrad] Roblox - Data Scientist PhD Early Career - Economy
+2026-12-11 01:33:32 INFO    [dry run] internship | Oracle | Applied Scientist Intern | United States | unknown | https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/353626
+2026-12-11 01:33:32 INFO    Posted [internship] Oracle - Applied Scientist Intern
+2026-12-11 01:33:32 INFO    Seeded smartrecruiters:Wise:wise with 32 existing jobs
+2026-12-11 01:33:32 INFO    Seeded lever:Sonatype:sonatype with 16 existing jobs
+2026-12-11 01:33:32 INFO    github: checked 2 sources in 2s
+2026-12-11 01:33:32 INFO    Seeded ashby:Harvey:harvey with 343 existing jobs
+2026-12-11 01:33:32 INFO    Seeded ashby:Klue:klue with 7 existing jobs
+2026-12-11 01:33:32 INFO    Seeded ashby:Koho:koho with 6 existing jobs
+2026-12-11 01:33:32 INFO    Seeded ashby:Kraken:kraken.com with 46 existing jobs
+2026-12-11 01:33:32 INFO    Seeded lever:Toptal:toptal with 22 existing jobs
+2026-12-11 01:33:32 INFO    Seeded greenhouse:Borealis AI:borealisai with 1 existing jobs
+2026-12-11 01:33:32 INFO    Seeded lever:Wattpad:wattpad with 17 existing jobs
+2026-12-11 01:33:32 INFO    Seeded ashby:Loopio:loopio with 8 existing jobs
+2026-12-11 01:33:32 INFO    Seeded ashby:Miovision:miovision with 16 existing jobs
+2026-12-11 01:33:32 INFO    Seeded greenhouse:Asana:asana with 113 existing jobs
+2026-12-11 01:33:32 INFO    Seeded ashby:Neo Financial:neofinancial with 53 existing jobs
+2026-12-11 01:33:32 INFO    Seeded lever:Wave:waveapps with 11 existing jobs
+2026-12-11 01:33:32 INFO    [dry run] internship | Asana | Software Engineer Intern | Vancouver, BC, Vancouver, British Columbia, Canada |  | https://www.asana.com/jobs/apply/8443370?gh_jid=8443370
+2026-12-11 01:33:32 INFO    Posted [internship] Asana - Software Engineer Intern
+2026-12-11 01:33:32 INFO    Seeded ashby:Nubank:nubank with 97 existing jobs
+2026-12-11 01:33:33 INFO    Seeded ashby:Lightspeed:lightspeedhq with 134 existing jobs
+2026-12-11 01:33:33 INFO    Seeded smartrecruiters:Bosch:BoschGroup with 315 existing jobs
+2026-12-11 01:33:33 INFO    Seeded ashby:Paddle:paddle with 12 existing jobs
+2026-12-11 01:33:33 INFO    Seeded ashby:Quora:quora with 7 existing jobs
+2026-12-11 01:33:33 INFO    Seeded ashby:Procurify:procurify with 10 existing jobs
+2026-12-11 01:33:33 INFO    Seeded greenhouse:Anthropic:anthropic with 706 existing jobs
+2026-12-11 01:33:33 INFO    Seeded ashby:Rewind:rewind with 4 existing jobs
+2026-12-11 01:33:33 INFO    Seeded greenhouse:Block:block with 183 existing jobs
+2026-12-11 01:33:33 INFO    Seeded ashby:Perplexity:perplexity with 146 existing jobs
+2026-12-11 01:33:33 INFO    Seeded lever:Waabi:waabi with 69 existing jobs
+2026-12-11 01:33:33 INFO    lever: checked 13 sources in 3s
+2026-12-11 01:33:33 INFO    Seeded ashby:Ramp:ramp with 185 existing jobs
+2026-12-11 01:33:33 INFO    smartrecruiters: checked 4 sources in 3s
+2026-12-11 01:33:33 INFO    Seeded ashby:Sentry:sentry with 39 existing jobs
+2026-12-11 01:33:33 INFO    Seeded greenhouse:Carta:carta with 67 existing jobs
+2026-12-11 01:33:33 INFO    Seeded ashby:OpenAI:openai with 902 existing jobs
+2026-12-11 01:33:34 INFO    Seeded greenhouse:Brex:brex with 278 existing jobs
+2026-12-11 01:33:34 INFO    Seeded greenhouse:Cockroach Labs:cockroachlabs with 7 existing jobs
+2026-12-11 01:33:34 INFO    Seeded greenhouse:CircleCI:circleci with 15 existing jobs
+2026-12-11 01:33:34 INFO    Seeded ashby:Snyk:snyk with 36 existing jobs
+2026-12-11 01:33:34 INFO    Seeded greenhouse:Canonical:canonical with 319 existing jobs
+2026-12-11 01:33:34 INFO    Seeded ashby:Skydio:skydio with 187 existing jobs
+2026-12-11 01:33:34 INFO    Seeded ashby:Substack:substack with 21 existing jobs
+2026-12-11 01:33:34 INFO    Seeded greenhouse:Consensys:consensys with 10 existing jobs
+2026-12-11 01:33:34 INFO    [dry run] internship | Skydio | Systems Engineering Intern | San Mateo, California, United States | unknown | https://jobs.ashbyhq.com/skydio/33f1f123-8cec-4e6a-b125-e8831603a62a
+2026-12-11 01:33:34 INFO    Posted [internship] Skydio - Systems Engineering Intern
+2026-12-11 01:33:34 INFO    [dry run] internship | Skydio | Wireless Hardware Engineer Intern - Summer 2027 | San Mateo, California, United States | unknown | https://jobs.ashbyhq.com/skydio/1ac972b1-8094-4765-8869-63e1c4d50dea
+2026-12-11 01:33:34 INFO    Posted [internship] Skydio - Wireless Hardware Engineer Intern - Summer 2027
+2026-12-11 01:33:34 INFO    Seeded ashby:Snowflake:snowflake with 408 existing jobs
+2026-12-11 01:33:34 INFO    Seeded greenhouse:D2L:d2l with 25 existing jobs
+2026-12-11 01:33:34 INFO    Seeded ashby:Thinkific:thinkific with 4 existing jobs
+2026-12-11 01:33:34 INFO    Seeded ashby:Temporal:temporal with 98 existing jobs
+2026-12-11 01:33:34 INFO    Seeded greenhouse:Coursera:coursera with 46 existing jobs
+2026-12-11 01:33:34 INFO    Seeded ashby:Thumbtack:thumbtack with 42 existing jobs
+2026-12-11 01:33:34 INFO    Seeded ashby:Top Hat:top-hat with 10 existing jobs
+2026-12-11 01:33:34 INFO    Seeded greenhouse:Coinbase:coinbase with 251 existing jobs
+2026-12-11 01:33:34 INFO    Seeded ashby:Trulioo:trulioo with 20 existing jobs
+2026-12-11 01:33:34 INFO    Seeded greenhouse:Dialpad:dialpad with 21 existing jobs
+2026-12-11 01:33:34 INFO    Seeded ashby:Visier:visier with 1 existing jobs
+2026-12-11 01:33:34 INFO    Seeded ashby:Vanta:vanta with 50 existing jobs
+2026-12-11 01:33:34 INFO    Seeded ashby:Voleon:voleon with 63 existing jobs
+2026-12-11 01:33:34 INFO    Seeded greenhouse:DoorDash:doordashcanada with 43 existing jobs
+2026-12-11 01:33:34 INFO    Seeded ashby:Wealthsimple:wealthsimple with 23 existing jobs
+2026-12-11 01:33:34 INFO    Seeded ashby:Webflow:webflow with 25 existing jobs
+2026-12-11 01:33:34 INFO    Seeded ashby:Zip:zip with 109 existing jobs
+2026-12-11 01:33:34 INFO    ashby: checked 47 sources in 4s
+2026-12-11 01:33:35 INFO    Seeded greenhouse:Databricks:databricks with 820 existing jobs
+2026-12-11 01:33:35 INFO    Seeded greenhouse:Dropbox:dropbox with 93 existing jobs
+2026-12-11 01:33:35 INFO    Seeded greenhouse:Epic Games:epicgames with 106 existing jobs
+2026-12-11 01:33:35 INFO    Seeded greenhouse:Faire:faire with 74 existing jobs
+2026-12-11 01:33:35 INFO    Seeded google:Google: with 111 existing jobs
+2026-12-11 01:33:35 INFO    google: checked 1 sources in 5s
+2026-12-11 01:33:35 INFO    Seeded greenhouse:Geotab:geotab with 48 existing jobs
+2026-12-11 01:33:35 INFO    Seeded greenhouse:Elastic:elastic with 338 existing jobs
+2026-12-11 01:33:35 INFO    Seeded netflix:Netflix: with 14 existing jobs
+2026-12-11 01:33:35 INFO    netflix: checked 1 sources in 5s
+2026-12-11 01:33:36 INFO    Seeded greenhouse:Flexport:flexport with 225 existing jobs
+2026-12-11 01:33:36 INFO    Seeded greenhouse:Fivetran:fivetran with 177 existing jobs
+2026-12-11 01:33:36 INFO    Seeded greenhouse:Grafana Labs:grafanalabs with 126 existing jobs
+2026-12-11 01:33:36 INFO    Seeded greenhouse:Honeycomb:honeycomb with 17 existing jobs
+2026-12-11 01:33:36 INFO    Seeded greenhouse:GitLab:gitlab with 233 existing jobs
+2026-12-11 01:33:36 INFO    Seeded greenhouse:Gusto:gusto with 84 existing jobs
+2026-12-11 01:33:36 INFO    Seeded greenhouse:Later:later with 30 existing jobs
+2026-12-11 01:33:36 INFO    Seeded greenhouse:Lattice:lattice with 6 existing jobs
+2026-12-11 01:33:36 INFO    Seeded greenhouse:Instacart:instacart with 111 existing jobs
+2026-12-11 01:33:36 INFO    Seeded greenhouse:League:leagueinc with 14 existing jobs
+2026-12-11 01:33:36 INFO    Seeded greenhouse:Lightmatter:lightmatter with 85 existing jobs
+2026-12-11 01:33:36 INFO    Seeded greenhouse:Mattermost:mattermost with 12 existing jobs
+2026-12-11 01:33:37 INFO    Seeded greenhouse:Lyft:lyft with 145 existing jobs
+2026-12-11 01:33:37 INFO    Seeded greenhouse:Mercury:mercury with 64 existing jobs
+2026-12-11 01:33:37 INFO    Seeded greenhouse:Mejuri:mejuri with 177 existing jobs
+2026-12-11 01:33:38 INFO    Seeded greenhouse:Lucid:lucidmotors with 557 existing jobs
+2026-12-11 01:33:38 INFO    Seeded greenhouse:Mozilla:mozilla with 139 existing jobs
+2026-12-11 01:33:38 INFO    Seeded greenhouse:Netskope:netskope with 138 existing jobs
+2026-12-11 01:33:38 INFO    Seeded greenhouse:MongoDB:mongodb with 441 existing jobs
+2026-12-11 01:33:38 INFO    Seeded greenhouse:PagerDuty:pagerduty with 53 existing jobs
+2026-12-11 01:33:38 INFO    Seeded greenhouse:Pinterest:pinterest with 131 existing jobs
+2026-12-11 01:33:38 INFO    Seeded greenhouse:Okta:okta with 342 existing jobs
+2026-12-11 01:33:38 INFO    Seeded greenhouse:Questrade:questrade with 80 existing jobs
+2026-12-11 01:33:39 INFO    Seeded greenhouse:Point72:point72 with 199 existing jobs
+2026-12-11 01:33:39 INFO    Seeded greenhouse:Reddit:reddit with 176 existing jobs
+2026-12-11 01:33:39 INFO    Seeded greenhouse:Ripple:ripple with 98 existing jobs
+2026-12-11 01:33:39 INFO    Seeded greenhouse:Robinhood:robinhood with 188 existing jobs
+2026-12-11 01:33:39 INFO    Seeded greenhouse:Scale AI:scaleai with 161 existing jobs
+2026-12-11 01:33:39 INFO    Seeded greenhouse:Roblox:roblox with 257 existing jobs
+2026-12-11 01:33:39 INFO    Seeded greenhouse:Shakepay:shakepay with 7 existing jobs
+2026-12-11 01:33:40 INFO    Seeded greenhouse:Samsara:samsara with 309 existing jobs
+2026-12-11 01:33:40 INFO    Seeded apple:Apple: with 149 existing jobs
+2026-12-11 01:33:40 INFO    apple: checked 1 sources in 9s
+2026-12-11 01:33:40 INFO    Seeded greenhouse:SentinelOne:sentinellabs with 190 existing jobs
+2026-12-11 01:33:40 INFO    Seeded greenhouse:StackAdapt:stackadapt with 77 existing jobs
+2026-12-11 01:33:40 INFO    Seeded greenhouse:Tailscale:tailscale with 88 existing jobs
+2026-12-11 01:33:40 INFO    Seeded greenhouse:Stripe:stripe with 726 existing jobs
+2026-12-11 01:33:40 INFO    Seeded greenhouse:Tenstorrent:tenstorrent with 142 existing jobs
+2026-12-11 01:33:40 INFO    Seeded greenhouse:Tanium:tanium with 67 existing jobs
+2026-12-11 01:33:40 INFO    Seeded greenhouse:Tower Research:towerresearchcapital with 89 existing jobs
+2026-12-11 01:33:40 INFO    Seeded greenhouse:Twilio:twilio with 107 existing jobs
+2026-12-11 01:33:41 INFO    Seeded greenhouse:Toast:toast with 278 existing jobs
+2026-12-11 01:33:41 INFO    Seeded greenhouse:Unbounce:unbounce with 4 existing jobs
+2026-12-11 01:33:41 INFO    Seeded greenhouse:Verkada:verkada with 350 existing jobs
+2026-12-11 01:33:42 INFO    Seeded greenhouse:Wiz:wizinc with 87 existing jobs
+2026-12-11 01:33:42 INFO    Seeded greenhouse:Waymo:waymo with 336 existing jobs
+2026-12-11 01:33:42 INFO    Seeded greenhouse:Zscaler:zscaler with 353 existing jobs
+2026-12-11 01:33:42 INFO    greenhouse: checked 70 sources in 12s
+2026-12-11 01:33:45 INFO    Seeded amazon:Amazon: with 1230 existing jobs
+2026-12-11 01:33:45 INFO    amazon: checked 1 sources in 15s
+2026-12-11 01:34:06 INFO    Seeded workday:Adobe:external_experienced with 32 existing jobs
+2026-12-11 01:34:17 INFO    Seeded workday:AGF:agf_Careers with 10 existing jobs
+2026-12-11 01:34:29 WARNING workday:Accenture:AccentureCareers failed (1 in a row): all Workday searches failed for Accenture
+2026-12-11 01:34:50 INFO    Seeded workday:Arctic Wolf:External with 26 existing jobs
+2026-12-11 01:34:50 INFO    Seeded workday:Analog Devices:External with 169 existing jobs
+2026-12-11 01:34:57 INFO    [dry run] internship | Analog Devices | Process Development Engineering Intern | US, MA, Chelmsford, Alpha | unknown | https://analogdevices.wd1.myworkdayjobs.com/en-US/External/job/US-MA-Chelmsford-Alpha/Process-Development-Engineering-Intern_R269925
+2026-12-11 01:34:57 INFO    Posted [internship] Analog Devices - Process Development Engineering Intern
+2026-12-11 01:35:22 INFO    Seeded workday:Bank of America:Lateral-US with 60 existing jobs
+2026-12-11 01:35:47 WARNING workday:BlackBerry:BlackBerry failed (1 in a row): all Workday searches failed for BlackBerry
+2026-12-11 01:35:55 INFO    Seeded workday:BMO:External with 22 existing jobs
+2026-12-11 01:36:03 INFO    Seeded microsoft:Microsoft: with 158 existing jobs
+2026-12-11 01:36:09 INFO    microsoft: checked 1 sources in 159s
+2026-12-11 01:36:12 WARNING workday:Boeing:External_Careers failed (1 in a row): all Workday searches failed for Boeing
+2026-12-11 01:36:34 INFO    Seeded workday:Broadcom:External_Career with 2 existing jobs
+2026-12-11 01:36:53 WARNING workday:Bruce Power:brucepower failed (1 in a row): all Workday searches failed for Bruce Power
+2026-12-11 01:36:57 INFO    Seeded workday:Capital One:Capital_One with 212 existing jobs
+2026-12-11 01:36:57 INFO    [dry run] internship | Capital One | Intern, Data Analytics Engineering - Summer 2027 | Toronto, ON |  | https://capitalone.wd12.myworkdayjobs.com/en-US/Capital_One/job/Toronto-ON/Intern--Data-Analytics-Engineering---Summer-2027_R1006563-1
+2026-12-11 01:36:57 INFO    Posted [internship] Capital One - Intern, Data Analytics Engineering - Summer 2027
+2026-12-11 01:36:57 INFO    [dry run] internship | Capital One | Intern, Data Scientist - Summer 2027 | Toronto, ON |  | https://capitalone.wd12.myworkdayjobs.com/en-US/Capital_One/job/Toronto-ON/Intern--Data-Scientist---Summer-2027_R1002165-1
+2026-12-11 01:36:57 INFO    Posted [internship] Capital One - Intern, Data Scientist - Summer 2027
+2026-12-11 01:37:00 INFO    Seeded workday:Capital Power:External with 32 existing jobs
+2026-12-11 01:37:00 INFO    Seeded workday:Cadence:External_Careers with 37 existing jobs
+2026-12-11 01:37:19 INFO    Seeded workday:Cboe:External_Career_CBOE with 86 existing jobs
+2026-12-11 01:37:34 INFO    Seeded workday:CAE:career with 20 existing jobs
+2026-12-11 01:37:46 INFO    Seeded workday:Cenovus:Careers with 27 existing jobs
+2026-12-11 01:38:15 INFO    Seeded workday:Ciena:Careers with 28 existing jobs
+2026-12-11 01:38:15 INFO    [dry run] newgrad | Ciena | Photonic Card Software Developer - New Grad | Ottawa |  | https://ciena.wd5.myworkdayjobs.com/en-US/Careers/job/Ottawa/Experienced-Photonic-Card-Software-Developer_R031379
+2026-12-11 01:38:15 INFO    Posted [newgrad] Ciena - Photonic Card Software Developer - New Grad
+2026-12-11 01:38:15 INFO    [dry run] newgrad | Ciena | SVT/PV Automation Framework 1 - New Grad | Ottawa |  | https://ciena.wd5.myworkdayjobs.com/en-US/Careers/job/Ottawa/SVT-PV-Automation-Framework-1---New-Grad_R032236
+2026-12-11 01:38:15 INFO    Posted [newgrad] Ciena - SVT/PV Automation Framework 1 - New Grad
+2026-12-11 01:38:16 WARNING workday:CIBC:search failed (1 in a row): all Workday searches failed for CIBC
+2026-12-11 01:38:39 INFO    Seeded workday:Cisco:cisco_Careers with 90 existing jobs
+2026-12-11 01:38:42 INFO    Seeded workday:CPP Investments:cppinvestments with 33 existing jobs
+2026-12-11 01:39:09 INFO    Seeded workday:Cogeco:cogeco_Careers with 2 existing jobs
+2026-12-11 01:39:11 INFO    Seeded workday:Citi:2 with 178 existing jobs
+2026-12-11 01:39:14 INFO    Seeded workday:Desjardins:Desjardins with 112 existing jobs
+2026-12-11 01:39:23 INFO    Seeded workday:CrowdStrike:crowdstrikeCareers with 73 existing jobs
+2026-12-11 01:39:50 INFO    Seeded workday:Enbridge:enbridge_careers with 41 existing jobs
+2026-12-11 01:40:00 INFO    Seeded workday:Generac:external with 21 existing jobs
+2026-12-11 01:40:20 WARNING workday:General Motors:Careers_GM failed (1 in a row): all Workday searches failed for General Motors
+2026-12-11 01:40:45 INFO    Seeded workday:HP:ExternalCareerSite with 40 existing jobs
+2026-12-11 01:40:52 INFO    Seeded workday:HPE:Jobsathpe with 20 existing jobs
+2026-12-11 01:41:04 INFO    Seeded workday:Intact:IntactFC with 5 existing jobs
+2026-12-11 01:41:21 INFO    Seeded workday:Intel:External with 89 existing jobs
+2026-12-11 01:41:45 INFO    Seeded workday:Interac:Interac with 6 existing jobs
+2026-12-11 01:41:56 INFO    Seeded workday:Leidos:External with 20 existing jobs
+2026-12-11 01:42:03 INFO    [dry run] internship | Leidos | Software Engineering Intern | Huntsville, AL | unknown | https://leidos.wd5.myworkdayjobs.com/en-US/External/job/Huntsville-AL/Software-Engineering-Intern_R-00198842
+2026-12-11 01:42:03 INFO    Posted [internship] Leidos - Software Engineering Intern
+2026-12-11 01:42:03 INFO    [dry run] internship | Leidos | Business Systems AI Intern | 6314 Remote/Teleworker US | unknown | https://leidos.wd5.myworkdayjobs.com/en-US/External/job/6314-RemoteTeleworker-US/Business-Systems-AI-Intern_R-00199004
+2026-12-11 01:42:03 INFO    Posted [internship] Leidos - Business Systems AI Intern
+2026-12-11 01:42:21 INFO    Seeded workday:Magna:Magna with 20 existing jobs
+2026-12-11 01:42:41 INFO    Seeded workday:Manulife:MFCJH_Jobs with 89 existing jobs
+2026-12-11 01:42:54 WARNING workday:Marvell:MarvellCareers failed (1 in a row): all Workday searches failed for Marvell
+2026-12-11 01:43:21 INFO    Seeded workday:Mastercard:CorporateCareers with 72 existing jobs
+2026-12-11 01:43:27 INFO    Seeded workday:Micron:External with 73 existing jobs
+2026-12-11 01:43:34 INFO    [dry run] newgrad | Micron | New College Grad - Night Shift Process Engineer - Thin Films | Manassas, VA -  Fab 6 | unknown | https://micron.wd1.myworkdayjobs.com/en-US/External/job/Manassas-VA----Fab-6/Night-Shift-Process-Engineer---Thin-Films_JR119349
+2026-12-11 01:43:34 INFO    Posted [newgrad] Micron - New College Grad - Night Shift Process Engineer - Thin Films
+2026-12-11 01:43:51 INFO    Seeded workday:Mitel:mitelCareers with 10 existing jobs
+2026-12-11 01:43:59 INFO    Seeded workday:Moneris:Moneris with 5 existing jobs
+2026-12-11 01:44:25 INFO    Seeded workday:Morgan Stanley:External with 20 existing jobs
+2026-12-11 01:44:41 WARNING workday:Motorola Solutions:Careers failed (1 in a row): all Workday searches failed for Motorola Solutions
+2026-12-11 01:44:49 WARNING workday:NVIDIA:NVIDIAExternalCareerSite failed (1 in a row): all Workday searches failed for NVIDIA
+2026-12-11 01:45:22 WARNING workday:OMERS:OMERS_External failed (1 in a row): all Workday searches failed for OMERS
+2026-12-11 01:45:29 INFO    Seeded workday:Ontario Teachers' Pension Plan:OntarioTeachers_Careers with 31 existing jobs
+2026-12-11 01:45:31 INFO    Seeded workday:PayPal:jobs with 14 existing jobs
+2026-12-11 01:46:12 WARNING workday:Proofpoint:proofpointCareers failed (1 in a row): all Workday searches failed for Proofpoint
+2026-12-11 01:46:13 INFO    Seeded workday:RBC:RBCGLOBAL1 with 91 existing jobs
+2026-12-11 01:46:25 WARNING workday:PwC:Global_Experienced_Careers failed (1 in a row): all Workday searches failed for PwC
+2026-12-11 01:46:57 INFO    Seeded workday:RBC:ExternalPrivatePostingStudents with 43 existing jobs
+2026-12-11 01:47:07 INFO    Seeded workday:Red Hat:jobs with 6 existing jobs
+2026-12-11 01:47:09 WARNING workday:RBC:RBCEARLYTALENT1 failed (1 in a row): all Workday searches failed for RBC
+2026-12-11 01:47:12 INFO    [dry run] internship | RBC | 2027 Summer Student Opportunities RBC Borealis - Software Developer, 4-8 Months | TORONTO, Ontario, Canada |  | https://rbc.wd3.myworkdayjobs.com/en-US/ExternalPrivatePostingStudents/job/TORONTO-Ontario-Canada/XMLNAME-2027-Summer-Student-Opportunities-RBC-Borealis---Software-Developer--4-8-Months_R-0000194849
+2026-12-11 01:47:12 INFO    Posted [internship] RBC - 2027 Summer Student Opportunities RBC Borealis - Software Developer, 4-8 Months
+2026-12-11 01:47:12 INFO    [dry run] internship | RBC | 2027 Summer Student Opportunities Technology & Operations - Technical Systems Analyst, 8-12 Months | TORONTO, Ontario, Canada |  | https://rbc.wd3.myworkdayjobs.com/en-US/ExternalPrivatePostingStudents/job/TORONTO-Ontario-Canada/XMLNAME-2027-Summer-Student-Opportunities-Technology---Operations---Technical-Systems-Analyst--8-12-Months_R-0000194814
+2026-12-11 01:47:12 INFO    Posted [internship] RBC - 2027 Summer Student Opportunities Technology & Operations - Technical Systems Analyst, 8-12 Months
+2026-12-11 01:47:12 INFO    [dry run] internship | RBC | 2027 Wealth Management, Summer UX Designer Intern (4-8 months) | TORONTO, Ontario, Canada |  | https://rbc.wd3.myworkdayjobs.com/en-US/ExternalPrivatePostingStudents/job/TORONTO-Ontario-Canada/XMLNAME-2027-Wealth-Management--Summer-UX-Designer-Intern--4-8-months-_R-0000194779
+2026-12-11 01:47:12 INFO    Posted [internship] RBC - 2027 Wealth Management, Summer UX Designer Intern (4-8 months)
+2026-12-11 01:47:12 INFO    [dry run] internship | RBC | 2027 Summer Student Opportunities Technology & Operations - Cyber Security Analyst, 8-12 Months | TORONTO, Ontario, Canada |  | https://rbc.wd3.myworkdayjobs.com/en-US/ExternalPrivatePostingStudents/job/TORONTO-Ontario-Canada/XMLNAME-2027-Summer-Student-Opportunities-Technology---Operations---Cyber-Security-Analyst--8-12-Months_R-0000194771
+2026-12-11 01:47:12 INFO    Posted [internship] RBC - 2027 Summer Student Opportunities Technology & Operations - Cyber Security Analyst, 8-12 Months
+2026-12-11 01:47:23 INFO    Seeded workday:Salesforce:External_Career_Site with 234 existing jobs
+2026-12-11 01:47:49 INFO    Seeded workday:RTX (Pratt & Whitney):REC_RTX_Ext_Gateway with 113 existing jobs
+2026-12-11 01:47:56 INFO    [dry run] newgrad | RTX (Pratt & Whitney) | Electro-Optics Systems Engineer I - (Onsite) | US-TX-MCKINNEY-513WC ~ 2501 W University Dr ~ WING C BLDG | unknown | https://globalhr.wd5.myworkdayjobs.com/en-US/REC_RTX_Ext_Gateway/job/US-TX-MCKINNEY-513WC--2501-W-University-Dr--WING-C-BLDG/Electro-Optics-Systems-Engineer-I----Onsite-_01893896
+2026-12-11 01:47:56 INFO    Posted [newgrad] RTX (Pratt & Whitney) - Electro-Optics Systems Engineer I - (Onsite)
+2026-12-11 01:47:56 INFO    [dry run] newgrad | RTX (Pratt & Whitney) | Systems Engineer I - Signal Processing (Onsite) | US-AZ-TUCSON-805 ~ 1151 E Hermans Rd ~ BLDG 805 | unknown | https://globalhr.wd5.myworkdayjobs.com/en-US/REC_RTX_Ext_Gateway/job/US-AZ-TUCSON-805--1151-E-Hermans-Rd--BLDG-805/Systems-Engineer-I---Signal-Processing--Onsite-_01882301
+2026-12-11 01:47:56 INFO    Posted [newgrad] RTX (Pratt & Whitney) - Systems Engineer I - Signal Processing (Onsite)
+2026-12-11 01:47:56 INFO    [dry run] newgrad | RTX (Pratt & Whitney) | Mission Planning Engineer I - (Onsite) | US-AZ-TUCSON-808 ~ 1151 E Hermans Rd ~ BLDG 808 | unknown | https://globalhr.wd5.myworkdayjobs.com/en-US/REC_RTX_Ext_Gateway/job/US-AZ-TUCSON-808--1151-E-Hermans-Rd--BLDG-808/Mission-Planning-Engineer-I----Onsite-_01893670
+2026-12-11 01:47:56 INFO    Posted [newgrad] RTX (Pratt & Whitney) - Mission Planning Engineer I - (Onsite)
+2026-12-11 01:47:56 INFO    [dry run] internship | RTX (Pratt & Whitney) | Trident General Engineering Intern | US-MA-PITTSFIELD-540-CUST ~ 540 Merrill Rd ~ MERRILL (External Site) | unknown | https://globalhr.wd5.myworkdayjobs.com/en-US/REC_RTX_Ext_Gateway/job/US-MA-PITTSFIELD-540-CUST--540-Merrill-Rd--MERRILL-External-Site/Trident-General-Engineering-Intern_01893871
+2026-12-11 01:47:56 INFO    Posted [internship] RTX (Pratt & Whitney) - Trident General Engineering Intern
+2026-12-11 01:48:00 WARNING workday:SailPoint:sailpoint failed (1 in a row): all Workday searches failed for SailPoint
+2026-12-11 01:48:21 WARNING workday:Samsung:Samsung_Careers failed (1 in a row): all Workday searches failed for Samsung
+2026-12-11 01:48:33 INFO    Seeded workday:State Street:Global with 130 existing jobs
+2026-12-11 01:48:57 WARNING workday:Sun Life:Experienced-Jobs failed (1 in a row): all Workday searches failed for Sun Life
+2026-12-11 01:49:12 INFO    Seeded workday:Suncor:Suncor_External with 1 existing jobs
+2026-12-11 01:49:30 INFO    Seeded workday:TC Energy:CAREER_SITE_TC with 2 existing jobs
+2026-12-11 01:49:50 INFO    Seeded workday:TD:TD_Bank_Careers with 112 existing jobs
+2026-12-11 01:50:09 WARNING workday:Thales:Careers failed (1 in a row): all Workday searches failed for Thales
+2026-12-11 01:50:18 INFO    Seeded workday:Thomson Reuters:External_Career_Site with 4 existing jobs
+2026-12-11 01:50:47 WARNING workday:TMX Group:tmx_Careers failed (1 in a row): all Workday searches failed for TMX Group
+2026-12-11 01:51:02 WARNING workday:Trend Micro:External failed (1 in a row): all Workday searches failed for Trend Micro
+2026-12-11 01:51:08 WARNING workday:Trimble:trimbleCareers failed (1 in a row): all Workday searches failed for Trimble
+2026-12-11 01:51:33 INFO    Seeded workday:Zebra Technologies:zebra_Careers with 98 existing jobs
+2026-12-11 01:51:34 INFO    Seeded workday:Wells Fargo:WellsFargoJobs with 26 existing jobs
+2026-12-11 01:51:51 INFO    Seeded workday:Workday:Workday with 26 existing jobs
+2026-12-11 01:52:23 WARNING workday:Zendesk:zendesk failed (1 in a row): all Workday searches failed for Zendesk
+2026-12-11 01:52:23 INFO    workday: checked 71 sources in 1133s
+Total time: 18:54

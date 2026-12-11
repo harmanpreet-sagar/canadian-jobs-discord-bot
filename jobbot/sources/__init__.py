@@ -3,6 +3,7 @@
 Optional:
   `async enrich(session, entry, job) -> None`  fills job.locations / job.description in place
   `async fetch_description(session, entry, job) -> str`
+  `rate_group(entry) -> str`  sources returning the same group share one concurrency limit
 """
 
 import importlib

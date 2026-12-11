@@ -205,10 +205,15 @@ class JobBot:
     async def platform_loop(self, session, platform: str, entries: list[dict], once: bool):
         """Check every source of one platform, then wait for the next cycle."""
         interval = 60 * self.cfg.get("intervals", {}).get(platform, DEFAULT_INTERVAL_MIN)
-        limit = asyncio.Semaphore(self.cfg.get("concurrency", {}).get(platform, 4))
+
+        # Sources that share a rate limit (e.g. one Workday server cluster) share one allowance
+        # of `concurrency` at a time; different groups are checked side by side.
+        per_group = self.cfg.get("concurrency", {}).get(platform, 4)
+        limits: dict[str, asyncio.Semaphore] = defaultdict(lambda: asyncio.Semaphore(per_group))
+        group_of = getattr(self.sources[platform], "rate_group", lambda entry: "all")
 
         async def run(entry):
-            async with limit:
+            async with limits[group_of(entry)]:
                 await self.check_source(session, entry)
 
         while True:

@@ -16,15 +16,23 @@ Config entry: {"name": "RBC", "platform": "workday", "tenant": "rbc", "host": "w
 Optional "queries": [...] to override QUERIES.
 """
 
+import asyncio
 import re
 from datetime import datetime, timedelta, timezone
 
+from ..filters import job_level
 from ..models import FetchError, Job, get_json, html_to_text, parse_time
 
 NAME = "workday"
-QUERIES = ["intern", "co-op", "new grad", "graduate", "student", "junior", "entry level", "university"]
-PAGE = 20       # Workday's maximum page size
-MAX_PAGES = 3   # per query; results are relevance-ordered, so later pages are mostly noise
+# Kept short on purpose: Workday rate-limits by IP across all companies.
+QUERIES = ["intern", "co-op", "new grad", "graduate", "student"]
+PAGE = 20          # Workday's maximum page size
+MAX_PAGES = 10     # safety cap per query
+PAUSE = 0.5        # seconds between requests to the same company
+
+# Results are ordered by relevance, so we keep reading pages only while they still contain
+# intern / new grad titles. Small companies stop after one page; big ones (e.g. NVIDIA,
+# with 100+ internships) go as deep as needed.
 
 
 def _base(entry):
@@ -49,6 +57,11 @@ def _posted(text: str | None):
     return now - timedelta(days=int(m.group(1))) if m else None
 
 
+def rate_group(entry) -> str:
+    """Companies on the same Workday server cluster (wd1, wd3, ...) share a rate limit."""
+    return entry["host"]
+
+
 def _job_id(p: dict, path: str) -> str:
     # bulletFields[0] is the requisition id on the tenants we checked ("R_1526550", "JR2027176");
     # the externalPath ends with "_<req id>" as a fallback.
@@ -59,20 +72,24 @@ def _job_id(p: dict, path: str) -> str:
 async def fetch(session, entry):
     url = f"{_api(entry)}/jobs"
     found: dict[str, Job] = {}
-    errors = 0
+    error = None
     for q in entry.get("queries", QUERIES):
+        if error:
+            break   # once a request fails (usually rate limiting), more requests only make it worse
         total = None
         for page in range(MAX_PAGES):
             body = {"appliedFacets": {}, "limit": PAGE, "offset": page * PAGE, "searchText": q}
             try:
                 data = await get_json(session, url, method="POST", json=body,
                                       headers={"Content-Type": "application/json"})
-            except FetchError:
-                errors += 1
+            except FetchError as e:
+                error = e
                 break
+            await asyncio.sleep(PAUSE)
             if total is None:
                 total = data.get("total") or 0   # only valid on the first page
             posts = data.get("jobPostings") or []
+            entry_level_on_page = sum(1 for p in posts if job_level(p.get("title") or ""))
             for p in posts:
                 path = p.get("externalPath", "")
                 if not path:
@@ -89,10 +106,10 @@ async def fetch(session, entry):
                     remote="remote" in (loc + " " + (p.get("remoteType") or "")).lower(),
                     extra={"path": path, "needs_detail": multi},
                 )
-            if len(posts) < PAGE or (page + 1) * PAGE >= total:
+            if len(posts) < PAGE or (page + 1) * PAGE >= total or entry_level_on_page == 0:
                 break
-    if errors and not found:
-        raise FetchError(f"all Workday searches failed for {entry['name']}")
+    if error and not found:
+        raise FetchError(f"Workday search failed for {entry['name']}: {error}")
     return list(found.values())
 
 
