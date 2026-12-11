@@ -1,5 +1,7 @@
 # JobBot: Discord alerts for tech internships and new-grad jobs
 
+[![Tests](https://github.com/harmanpreet-sagar/canadian-jobs-discord-bot/actions/workflows/tests.yml/badge.svg)](https://github.com/harmanpreet-sagar/canadian-jobs-discord-bot/actions/workflows/tests.yml)
+
 ## 1. What it does
 
 Every 5–15 minutes JobBot checks public company job boards (Greenhouse, Lever, Ashby, SmartRecruiters, Workday, and the Amazon, Microsoft, Google, Apple, Netflix and IBM career sites) and community job lists (SimplifyJobs on GitHub, plus a Canadian internship list).
@@ -254,10 +256,12 @@ From the project folder, with the virtual environment active:
 
 ```powershell
 pip install pytest
-python -m pytest tests                # filter tests (offline, a few seconds)
+python -m pytest tests                # filters, duplicate memory, config files (offline, seconds)
 python tests/live_sources.py          # job board fetchers against live sites
 python tests/live_bigtech.py          # Big Tech career sites (Microsoft alone takes ~2.5 min)
 ```
+
+The offline tests also run automatically on GitHub (**Actions** tab) for every push to `main` and every pull request, on Python 3.10 and 3.12. They include a check of `config.yaml` and `companies.yaml`, so a typo such as a missing `slug` or an unknown platform shows up as a failed run. The live checks don't run there, since they hit real job sites.
 
 ---
 
