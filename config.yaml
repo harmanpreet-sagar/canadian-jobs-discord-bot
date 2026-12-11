@@ -18,7 +18,7 @@ intervals:
   lever: 5
   ashby: 5
   smartrecruiters: 10
-  workday: 15     # ~70 companies, several searches each, so checked less often
+  workday: 60     # Workday throttles cloud servers hard, so once an hour
   icims: 15       # HTML pages, several searches each
   github: 15
   frogg: 15

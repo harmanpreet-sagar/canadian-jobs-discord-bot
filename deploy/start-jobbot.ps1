@@ -23,7 +23,7 @@ $MaxLogMB   = 10      # rotate the log when it grows past this size
 $RestartSec = 30      # pause before restarting after the bot exits
 
 if (-not (Test-Path $Python)) {
-    Write-Error "Virtual environment not found at $Python. Follow 'First run on Windows' in README.md first."
+    Write-Error "Virtual environment not found at $Python. Follow 'Run on Windows' in SETUP.md first."
     exit 1
 }
 New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
