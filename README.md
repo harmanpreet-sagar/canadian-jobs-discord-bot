@@ -1,6 +1,6 @@
 # JobBot: Discord alerts for tech internships and new-grad jobs
 
-[![Tests](https://github.com/harmanpreet-sagar/canadian-jobs-discord-bot/actions/workflows/tests.yml/badge.svg)](https://github.com/harmanpreet-sagar/canadian-jobs-discord-bot/actions/workflows/tests.yml)
+[![Tests](https://github.com/harmanpreet-sagar/canadian-jobs-discord-bot/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/harmanpreet-sagar/canadian-jobs-discord-bot/actions/workflows/tests.yml)
 
 ## 1. What it does
 
