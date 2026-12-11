@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up JobBot</title>
+  <meta name="description" content="How to set up JobBot: Discord, configuration, Windows, Oracle Cloud and troubleshooting.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="wrap nav">
+    <a class="brand" href="index.html">jobbot<span class="red">.</span></a>
+    <div class="nav__links">
+      <a class="pill" href="index.html">Home</a>
+      <a class="pill pill--dark" href="https://github.com/harmanpreet-sagar/canadian-jobs-discord-bot">GitHub</a>
+    </div>
+  </nav>
+
+  <header class="wrap setup-head">
+    <div>
+      <h1 class="display" style="margin-bottom: 20px">Set up your<br><span class="red">own</span> JobBot.</h1>
+      <p>About 30 minutes, start to finish. You need a Discord server you manage and either a Windows PC or a free Oracle Cloud account.</p>
+    </div>
+    <img src="moose.png" width="180" height="180" alt="">
+  </header>
+
+  <div class="wrap setup-body">
+
+    <!-- Contents -->
+    <aside class="card toc" aria-label="On this page">
+      <div class="toc__title">On this page</div>
+      <a href="#discord"><span>1</span>Discord</a>
+      <a href="#configure"><span>2</span>Configure</a>
+      <a href="#windows"><span>3</span>Run on Windows</a>
+      <a href="#oracle"><span>4</span>Run on Oracle Cloud</a>
+      <a href="#trouble"><span>5</span>Troubleshooting</a>
+      <p>Run it in <strong>one place only</strong>. Two copies post every job twice.</p>
+    </aside>
+
+    <main class="guide">
+
+      <!-- 1. Discord -->
+      <section id="discord">
+        <div class="step-num">01</div>
+        <h2 class="step-title">Discord</h2>
+        <ol>
+          <li><strong>Make the channels:</strong> #internships, #new-grad, and optionally #bot-status.</li>
+          <li><strong>Add a webhook to each.</strong> Edit Channel → Integrations → Webhooks → New Webhook → Copy Webhook URL. Treat the URL like a password.</li>
+          <li><strong>Make two roles,</strong> internship-alerts and newgrad-alerts, and turn on "Allow anyone to @mention this role" for each.</li>
+          <li><strong>Copy the role IDs.</strong> Turn on Developer Mode (User Settings → Advanced), then right-click each role → Copy Role ID.</li>
+          <li><strong>Optional, for /jobbot:</strong> in the <a href="https://discord.com/developers/applications">Developer Portal</a> make an application and copy its bot token. Then use OAuth2 → URL Generator with <code>bot</code> and <code>applications.commands</code>, and open the link to add it to your server. Keep the webhooks: they still post the jobs.</li>
+        </ol>
+      </section>
+
+      <!-- 2. Configure -->
+      <section id="configure">
+        <div class="step-num">02</div>
+        <h2 class="step-title">Configure</h2>
+        <p>Copy <code>.env.example</code> to <code>.env</code> and paste in your secrets, with no spaces or quotes:</p>
+<pre class="code">WEBHOOK_INTERNSHIPS=https://discord.com/api/webhooks/...
+WEBHOOK_NEWGRAD=https://discord.com/api/webhooks/...
+WEBHOOK_STATUS=https://discord.com/api/webhooks/...   <span class="comment"># optional</span>
+DISCORD_BOT_TOKEN=...                                  <span class="comment"># optional, for /jobbot</span></pre>
+
+        <p>Then set the main options in <code>config.yaml</code>:</p>
+        <div class="table-scroll">
+          <table class="table">
+            <thead>
+              <tr><th scope="col" style="width: 32%">Setting</th><th scope="col" style="width: 68%">What it does</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">countries</td><td>Which countries to keep: CA, US, UK.</td></tr>
+              <tr><td class="mono">role_id</td><td>The role each channel pings. Put the ID in quotes.</td></tr>
+              <tr><td class="mono">intervals</td><td>Minutes between checks per platform. Workday is 60; nothing below 5.</td></tr>
+              <tr><td class="mono">max_age_days</td><td>Skip postings older than this (7).</td></tr>
+              <tr><td class="mono">summary_hour</td><td>When the daily summary arrives in #bot-status (24-hour time).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>Adding a company</strong> is one line in <code>companies.yaml</code>. Open any job on their careers site and read the address bar:</p>
+        <div class="table-scroll">
+          <table class="table">
+            <thead>
+              <tr><th scope="col" style="width: 52%">Address looks like</th><th scope="col" style="width: 18%">Platform</th><th scope="col" style="width: 30%">Copy</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">boards.greenhouse.io/<strong>slug</strong></td><td>greenhouse</td><td>slug</td></tr>
+              <tr><td class="mono">jobs.lever.co/<strong>slug</strong></td><td>lever</td><td>slug</td></tr>
+              <tr><td class="mono">jobs.ashbyhq.com/<strong>slug</strong></td><td>ashby</td><td>slug</td></tr>
+              <tr><td class="mono"><strong>tenant</strong>.<strong>wd3</strong>.myworkdayjobs.com/<strong>site</strong></td><td>workday</td><td>tenant, host, site</td></tr>
+              <tr><td class="mono"><strong>careers-acme</strong>.icims.com/jobs/…</td><td>icims</td><td>the whole host</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. Windows -->
+      <section id="windows">
+        <div class="step-num">03</div>
+        <h2 class="step-title">Run on Windows</h2>
+        <p>Install Python 3.11 or newer (tick "Add python.exe to PATH"), then in PowerShell in the project folder:</p>
+<pre class="code">python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m jobbot --dry-run --once   <span class="comment"># preview matches, posts nothing</span>
+python -m jobbot                    <span class="comment"># the real thing</span></pre>
+        <p>The first run quietly records jobs that are already open, so your channels don't flood. To start it at every log-on, run <code>deploy\install-task.ps1 -StartNow</code> once and stop the PC from sleeping.</p>
+      </section>
+
+      <!-- 4. Oracle Cloud -->
+      <section id="oracle">
+        <div class="step-num">04</div>
+        <h2 class="step-title">Run on Oracle Cloud, free, 24/7</h2>
+        <div class="card gotchas">
+          <div class="toc__title">Gotchas we hit</div>
+          <ul>
+            <li><strong>"Out of capacity"</strong> for Ampere: pick VM.Standard.E2.1.Micro instead. It's also Always Free.</li>
+            <li><strong>Public IP greyed out:</strong> add an ephemeral public IP to the VNIC after the VM is created.</li>
+            <li><strong>"$2.85/month" estimate:</strong> not charged. Always Free covers 200 GB of storage.</li>
+          </ul>
+        </div>
+        <p>Create an Ubuntu 24.04 VM, SSH in, then:</p>
+<pre class="code">git clone https://github.com/harmanpreet-sagar/canadian-jobs-discord-bot.git ~/jobbot
+cd ~/jobbot &amp;&amp; cp .env.example .env &amp;&amp; nano .env
+bash ~/jobbot/deploy/setup-oracle.sh
+sudo timedatectl set-timezone America/Toronto &amp;&amp; sudo systemctl restart jobbot</pre>
+        <p>After that, day to day:</p>
+<pre class="code">journalctl -u jobbot -f                                 <span class="comment"># live log</span>
+sudo systemctl restart jobbot                           <span class="comment"># after editing config</span>
+cd ~/jobbot &amp;&amp; git pull &amp;&amp; bash deploy/setup-oracle.sh   <span class="comment"># update</span></pre>
+      </section>
+
+      <!-- 5. Troubleshooting -->
+      <section id="trouble">
+        <div class="step-num">05</div>
+        <h2 class="step-title">Troubleshooting</h2>
+        <div class="table-scroll">
+          <table class="table">
+            <thead>
+              <tr><th scope="col" style="width: 34%">If you see</th><th scope="col" style="width: 66%">Do this</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Nothing posted yet</th><td>Normal at first: existing jobs are recorded silently. New ones post as they appear.</td></tr>
+              <tr><th scope="row">Post but no ping</th><td>Make the role mentionable, and check the role ID is quoted in config.yaml.</td></tr>
+              <tr><th scope="row">"rate limited" in the log</th><td>Normal now and then, never alerted. If constant, raise that platform's interval.</td></tr>
+              <tr><th scope="row">/jobbot missing</th><td>Look for "Slash command ready" in the log. If discord.py is missing, rerun setup-oracle.sh.</td></tr>
+              <tr><th scope="row">Every job posted twice</th><td>Two copies are running, e.g. your PC and the VM. Stop one.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The full reference, with every setting, is <a href="https://github.com/harmanpreet-sagar/canadian-jobs-discord-bot/blob/main/SETUP.md">SETUP.md</a> on GitHub.</p>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="brand" style="color: var(--cream)">Stuck? <span style="color: #F28B82">Open an issue.</span></div>
+      <div class="nav__links">
+        <a class="pill pill--light" href="index.html">Back home</a>
+        <a class="pill pill--red" href="https://github.com/harmanpreet-sagar/canadian-jobs-discord-bot/issues">GitHub issues</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

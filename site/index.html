@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobBot: fresh tech jobs, straight to your Discord</title>
+  <meta name="description" content="A Discord bot that watches 254 job boards and posts new internship and new-grad tech roles in Canada, the US and the UK.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top bar -->
+  <nav class="wrap nav">
+    <a class="brand" href="index.html">jobbot<span class="red">.</span></a>
+    <div class="nav__links">
+      <a class="pill" href="setup.html">Setup</a>
+      <a class="pill pill--dark" href="https://github.com/harmanpreet-sagar/canadian-jobs-discord-bot">GitHub</a>
+    </div>
+  </nav>
+
+  <!-- Hero: headline on the left, moose and a real post on the right -->
+  <header class="wrap hero">
+    <div class="hero__text">
+      <h1 class="display">Fresh jobs.<br><span class="red">Straight</span> to<br>your Discord.</h1>
+      <p>A moose that reads 254 job boards, keeps the internships and new-grad tech roles in Canada, the US and the UK, and pings you the minute one drops.</p>
+      <a class="pill pill--red pill--big" href="#how">
+        See how it works
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </a>
+    </div>
+
+    <div class="hero__art">
+      <img class="hero__moose" src="moose.png" width="440" height="440" alt="JobBot's mascot: a moose in a graduation cap with a laptop">
+      <!-- A real post from our server -->
+      <div class="discord hero__post">
+        <div class="discord__head">
+          <span class="discord__name">JobBot</span>
+          <span class="discord__app">APP</span>
+          <span class="discord__mention">@newgrad-alerts</span>
+        </div>
+        <div class="embed">
+          <div class="embed__title">2027 Analyst I, Global Markets</div>
+          <div style="margin-top: 6px">CIBC · 🇺🇸 New York, NY</div>
+          <div class="discord__muted" style="margin-top: 4px">Sponsorship unknown · 2 days ago · via Workday</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Where the jobs come from -->
+  <div class="strip" aria-label="Job sites JobBot reads">
+    <span>Workday</span><span class="star" aria-hidden="true">✦</span>
+    <span>Greenhouse</span><span class="star" aria-hidden="true">✦</span>
+    <span>Ashby</span><span class="star" aria-hidden="true">✦</span>
+    <span>iCIMS</span><span class="star" aria-hidden="true">✦</span>
+    <span>Lever</span><span class="star" aria-hidden="true">✦</span>
+    <span>Amazon</span><span class="star" aria-hidden="true">✦</span>
+    <span>Microsoft</span><span class="star" aria-hidden="true">✦</span>
+    <span>Google</span><span class="star" aria-hidden="true">✦</span>
+    <span>Apple</span>
+  </div>
+
+  <!-- How it works -->
+  <section id="how" class="wrap section">
+    <h2 class="h2" style="max-width: 12em; margin-bottom: 56px">Four steps.<br>Every few minutes.</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="big-number">01</div>
+        <h3 class="h3">Watch</h3>
+        <p>Checks 254 job boards every 5 to 60 minutes, and backs off when a site asks.</p>
+      </div>
+      <div class="card">
+        <div class="big-number">02</div>
+        <h3 class="h3">Filter</h3>
+        <p>Keeps internships, co-ops and new-grad tech roles from the last 7 days.</p>
+      </div>
+      <div class="card">
+        <div class="big-number">03</div>
+        <h3 class="h3">Screen</h3>
+        <p>Reads each posting for sponsorship, citizenship and clearance rules.</p>
+      </div>
+      <div class="card">
+        <div class="big-number">04</div>
+        <h3 class="h3">Ping</h3>
+        <p>Posts each job once to #internships or #new-grad, and pings the right role.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visa screening by country -->
+  <section class="countries">
+    <div class="wrap section">
+      <h2 class="h2">Only jobs you can take.</h2>
+      <p class="lead">Built for Canadian citizens. Each posting is read for visa rules before it reaches you.</p>
+      <div class="grid">
+        <div class="card">
+          <h3 class="h3">Canada</h3>
+          <p>Every entry-level tech role. No screening needed.</p>
+        </div>
+        <div class="card">
+          <h3 class="h3">USA</h3>
+          <p>Dropped if the posting rules out sponsorship or needs a clearance. The rest are tagged "sponsors" or "unknown".</p>
+        </div>
+        <div class="card">
+          <h3 class="h3">UK</h3>
+          <p>Dropped only if it needs UK citizenship or a clearance. Youth Mobility visas cover the rest.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The /jobbot command -->
+  <section class="wrap section split">
+    <div>
+      <h2 class="h2">Missed a few days?</h2>
+      <p class="split__lead">Type <strong>/jobbot</strong> and pick a country, a role and how far back. Only you see the answer, up to 50 jobs, newest first.</p>
+    </div>
+    <div class="discord tilt-right">
+      <div class="command">/jobbot <span class="command__opt">country:</span>Canada <span class="command__opt">days:</span>3 <span class="command__opt">role:</span>Internship</div>
+      <p style="margin: 16px 0 4px; font-size: 15px">Here are the internships in Canada from the last 3 days.</p>
+      <p class="discord__muted" style="margin: 0">Only you can see this</p>
+    </div>
+  </section>
+
+  <!-- Engineering highlights, with the numbers -->
+  <section class="engineering">
+    <div class="wrap section">
+      <h2 class="h2">The hard parts.</h2>
+      <p class="lead">Scraping 254 boards politely, from one tiny free server, took more than a loop and a regex.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="big-number">5.5×</div>
+          <div class="unit">faster Workday scans</div>
+          <h3 class="h3" style="margin-top: 8px">Workday fought back</h3>
+          <p>The first full scan took 18 min 54 s and failed 20 times. Paging only while results hold entry-level titles cut it to 205 s, with zero failures and more jobs found.</p>
+        </div>
+        <div class="card">
+          <div class="big-number">1 post</div>
+          <div class="unit">per job, however many sources list it</div>
+          <h3 class="h3" style="margin-top: 8px">No double pings</h3>
+          <p>One RBC internship showed up twice from two community lists. Three match keys, including the cleaned-up apply link, now catch repeats.</p>
+        </div>
+        <div class="card">
+          <div class="big-number">~99%</div>
+          <div class="unit">agreement on 70,000 real locations</div>
+          <h3 class="h3" style="margin-top: 8px">Where is London?</h3>
+          <p>"London, ON" is Canada, "Vancouver, WA" is the US and plain "London" is the UK. The parser reads the rightmost place name to decide.</p>
+        </div>
+      </div>
+      <p class="extra">Also: <strong>488 tests</strong> on every push, <strong>~40 MB</strong> of memory, and <strong>$0 a month</strong> on Oracle Cloud's free tier.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <img src="moose.png" width="72" height="72" alt="">
+        <div>
+          <a class="brand" href="index.html">jobbot<span class="red">.</span></a>
+          <small>Built with Python, asyncio, SQLite and discord.py. Runs free on Oracle Cloud.</small>
+        </div>
+      </div>
+      <div class="nav__links">
+        <a class="pill pill--light" href="setup.html">Setup guide</a>
+        <a class="pill pill--red" href="https://github.com/harmanpreet-sagar/canadian-jobs-discord-bot">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

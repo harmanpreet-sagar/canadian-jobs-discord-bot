@@ -1,0 +1,414 @@
+/* JobBot website: shared styles for index.html and setup.html.
+   Plain CSS, no build step. Colours come from the moose logo. */
+
+:root {
+  --cream: #FBF1E6;
+  --sand: #F3E2D0;
+  --line: #E6D3C2;
+  --ink: #2A1A12;
+  --red: #D52B1E;
+  --red-dark: #B3261E;
+  --white: #FFFFFF;
+
+  /* Discord's own colours, for the post mock-ups */
+  --dc-bg: #2B2D31;
+  --dc-input: #383A40;
+  --dc-text: #DBDEE1;
+  --dc-bright: #F2F3F5;
+  --dc-muted: #949BA4;
+  --dc-link: #00A8FC;
+  --dc-blurple: #5865F2;
+
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --body: "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --border: 2.5px solid var(--ink);
+  --shadow: 6px 6px 0 var(--ink);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--body);
+  line-height: 1.5;
+  overflow-x: clip;   /* the tilted cards' corners must not cause sideways scrolling */
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--red-dark); }
+a:hover { color: #7F1A14; }
+
+code { font-family: var(--mono); font-size: 0.92em; }
+
+/* ---------- Layout ---------- */
+
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.section { padding: 112px 0; }
+
+/* ---------- Type ---------- */
+
+.display {
+  margin: 0 0 28px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(52px, 8vw, 88px);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+}
+
+.h2 {
+  margin: 0 0 16px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(44px, 6.5vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.h3 {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin: 0 0 48px;
+  max-width: 34em;
+  font-size: 20px;
+}
+
+.red { color: var(--red); }
+
+/* ---------- Buttons ---------- */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: var(--border);
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.pill:hover { color: var(--ink); background: var(--sand); }
+
+.pill--dark { background: var(--ink); color: var(--cream); }
+.pill--dark:hover { background: #45291C; color: var(--cream); }
+
+.pill--light { border-color: var(--cream); color: var(--cream); }
+.pill--light:hover { background: #45291C; color: var(--cream); }
+
+.pill--red { background: var(--red); border-color: var(--red); color: var(--white); }
+.pill--red:hover { background: var(--red-dark); color: var(--white); }
+
+/* The big call to action, with the hard shadow */
+.pill--big {
+  padding: 18px 28px;
+  border-color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* ---------- Nav ---------- */
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+.nav__links { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.brand {
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.brand:hover { color: var(--ink); }
+
+/* ---------- Cards ---------- */
+
+.card {
+  background: var(--white);
+  border: var(--border);
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.big-number {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--red);
+  margin-bottom: 18px;
+}
+
+/* ---------- Discord mock-ups ---------- */
+
+.discord {
+  background: var(--dc-bg);
+  color: var(--dc-text);
+  border: var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  font-size: 14px;
+}
+
+.discord__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.discord__name { color: var(--dc-bright); font-weight: 600; }
+.discord__app {
+  background: var(--dc-blurple);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+.discord__mention {
+  background: rgba(88, 101, 242, 0.3);
+  color: #C9CDFB;
+  padding: 0 3px;
+  border-radius: 3px;
+}
+.discord__muted { color: var(--dc-muted); font-size: 12px; }
+
+/* The job embed: blue bar on the left, like the real bot posts */
+.embed {
+  border-left: 4px solid #2D8CEB;
+  background: #232428;
+  border-radius: 4px;
+  padding: 12px 14px;
+}
+.embed__title { color: var(--dc-link); font-weight: 600; font-size: 15px; text-decoration: underline; }
+.embed__fields { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 10px; }
+.embed__label { color: var(--dc-bright); font-weight: 600; }
+.embed__chip { background: #1E1F22; padding: 1px 4px; border-radius: 3px; }
+.embed__via { margin-top: 10px; font-size: 12px; font-weight: 600; }
+
+.command {
+  background: var(--dc-input);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 16px;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+.command__opt { color: var(--dc-link); }
+
+/* ---------- Home: hero ---------- */
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 40px;
+  padding-top: 24px;
+  padding-bottom: 72px;
+}
+
+.hero__text { flex: 1 1 520px; min-width: 0; padding-top: 24px; }
+.hero__text p { margin: 0 0 32px; max-width: 30em; font-size: 21px; }
+
+.hero__art { flex: 0 1 460px; min-width: 0; position: relative; padding-bottom: 120px; }
+.hero__moose { width: 100%; max-width: 440px; margin-left: auto; }
+
+/* The tilted post card that overlaps the moose */
+.hero__post {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 380px;
+  max-width: 90%;
+  transform: rotate(-3deg);
+}
+
+/* ---------- Home: platform strip ---------- */
+
+.strip {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 22px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px 36px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(20px, 3vw, 28px);
+  letter-spacing: -0.02em;
+}
+.strip .star { color: var(--red); }
+
+/* ---------- Home: countries ---------- */
+
+.countries { background: var(--red); color: var(--white); }
+.countries .lead { color: #FFE9E5; }
+.countries .card { background: var(--cream); color: var(--ink); box-shadow: none; }
+.countries .card h3 { font-size: 40px; }
+
+/* ---------- Home: /jobbot ---------- */
+
+.split { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; }
+.split > * { flex: 1 1 420px; min-width: 0; }
+.split__lead { margin: 0; font-size: 20px; }
+.tilt-right { transform: rotate(1.5deg); }
+
+/* ---------- Home: engineering ---------- */
+
+.engineering { background: var(--sand); border-top: var(--border); border-bottom: var(--border); }
+.engineering .card { display: flex; flex-direction: column; gap: 8px; }
+.engineering .big-number { font-size: 64px; margin-bottom: 0; }
+.engineering .unit { font-size: 14px; font-weight: 600; }
+.engineering .card p { margin: 0; font-size: 16px; }
+.engineering .extra { margin: 48px 0 0; font-size: 16px; }
+
+/* ---------- Footer ---------- */
+
+.footer { background: var(--ink); color: var(--cream); }
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+.footer__brand { display: flex; align-items: center; gap: 20px; }
+.footer__brand img { width: 72px; height: 72px; }
+.footer__brand .brand { color: var(--cream); font-size: 32px; }
+.footer small { display: block; color: #E3D2C7; font-size: 14px; }
+
+/* ---------- Setup page ---------- */
+
+.setup-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  padding-top: 32px;
+  padding-bottom: 56px;
+}
+.setup-head > div { flex: 1 1 560px; min-width: 0; }
+.setup-head p { margin: 0; max-width: 32em; font-size: 20px; }
+.setup-head img { width: 180px; height: 180px; flex: none; }
+
+.setup-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 48px;
+  padding-bottom: 112px;
+}
+
+/* Contents box: stacks above the guide on phones */
+.toc { flex: 1 1 220px; max-width: 260px; padding: 24px; }
+.toc__title { font-family: var(--display); font-weight: 800; font-size: 22px; margin-bottom: 14px; }
+.toc a { display: block; padding: 4px 0; color: var(--ink); font-weight: 600; text-decoration: none; }
+.toc a span { color: var(--red); margin-right: 8px; }
+.toc a:hover { color: var(--red-dark); }
+.toc p { margin: 20px 0 0; padding-top: 16px; border-top: 1.5px solid var(--line); font-size: 14px; }
+
+.guide { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 88px; }
+.guide section { scroll-margin-top: 24px; }
+.guide p, .guide li { font-size: 17px; line-height: 1.6; }
+.guide ol, .guide ul { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 12px; }
+
+.step-num { font-family: var(--display); font-weight: 800; font-size: 64px; line-height: 1; color: var(--red); }
+.step-title {
+  margin: 4px 0 24px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(36px, 5vw, 52px);
+  letter-spacing: -0.035em;
+}
+
+pre.code {
+  margin: 0 0 24px;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 16px;
+  padding: 20px 24px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+pre.code .comment { color: #C9A893; }
+
+/* Wide tables scroll sideways on phones instead of squashing */
+.table-scroll { overflow-x: auto; margin-bottom: 32px; }
+
+.table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: clip;
+  border: var(--border);
+  border-radius: 16px;
+  background: var(--white);
+}
+.table th, .table td {
+  padding: 12px 16px;
+  border-bottom: 1.5px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  font-size: 15px;
+}
+.table thead th { background: var(--sand); font-weight: 700; }
+.table tbody tr:last-child > * { border-bottom: 0; }
+.table .mono { font-family: var(--mono); font-size: 14px; }
+
+.gotchas { margin-bottom: 24px; }
+.gotchas ul { gap: 8px; }
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 20px; }
+  .section { padding: 80px 0; }
+
+  /* Let the post card sit under the moose instead of over it */
+  .hero__art { padding-bottom: 0; }
+  .hero__post { position: static; width: auto; max-width: none; margin-top: -40px; }
+  .tilt-right { transform: none; }
+
+  .toc { max-width: none; }
+}
