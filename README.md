@@ -4,7 +4,7 @@
 
 ## 1. What it does
 
-Every 5–15 minutes JobBot checks public company job boards (Greenhouse, Lever, Ashby, SmartRecruiters, Workday, and the Amazon, Microsoft, Google, Apple, Netflix and IBM career sites) and community job lists (SimplifyJobs on GitHub, plus a Canadian internship list).
+Every 5–15 minutes JobBot checks public company job boards (Greenhouse, Lever, Ashby, SmartRecruiters, Workday, iCIMS, and the Amazon, Microsoft, Google, Apple, Netflix and IBM career sites) and community job lists (SimplifyJobs on GitHub, plus a Canadian internship list).
 It keeps tech internship/co-op and new-grad roles in **Canada** and the **US**. US roles are kept only if the posting doesn't say "no visa sponsorship".
 Each new job is posted once to Discord through webhooks: internships go to one channel and new-grad roles to another, and each post pings a role. An optional third channel gets status messages.
 It costs nothing to run. Host it on your own Windows 11 PC or on an Oracle Cloud Always Free VM.
@@ -56,7 +56,7 @@ Never commit `.env` or share it.
 | `channels.newgrad.role_id` | Role ID pinged on new-grad posts. Blank = no ping. |
 | `intervals` | Minutes between checks, per platform (e.g. `greenhouse: 5`, `workday: 15`). |
 | `backfill_days` | When a company is seen for the first time, also post jobs from the last N days. `0` = post nothing old. |
-| `max_age_days` | Ignore postings older than this (default 30). |
+| `max_age_days` | Ignore postings older than this many days (set to 7). |
 | `summary_hour` | Hour of the day (24h, local time) for the daily summary in the status channel. |
 | `filters.extra_role_keywords` | Extra words that make a title count as a tech role (e.g. `firmware`, `quant`). |
 | `filters.extra_exclude_keywords` | Extra non-tech words that reject a title, unless the title is clearly tech (e.g. "Marketing Data Analyst" still passes). |
@@ -95,11 +95,12 @@ To pause a source without deleting it, add `disabled: true` to its line.
 | `jobs.ashbyhq.com/<slug>` | `ashby` | `slug` |
 | `jobs.smartrecruiters.com/<CompanyId>` | `smartrecruiters` | `slug: <CompanyId>` (keep the capital letters) |
 | `<tenant>.<wdN>.myworkdayjobs.com/<site>` (sometimes with `/en-US/` before `<site>`) | `workday` | `tenant`, `host: wdN`, `site` |
+| `<something>.icims.com/jobs/...` | `icims` | `host` (the whole domain, e.g. `careers-acme.icims.com`) |
 
 Example: `https://acme.wd3.myworkdayjobs.com/en-US/AcmeCareers/job/...` becomes
 `- {name: Acme, platform: workday, tenant: acme, host: wd3, site: AcmeCareers}`.
 
-1. Some companies embed the board in their own site (e.g. `acme.com/careers?gh_jid=123`). For those, right-click a job link and copy its address, or view the page source and search for `greenhouse`, `lever`, `ashby` or `myworkdayjobs`.
+1. Some companies embed the board in their own site (e.g. `acme.com/careers?gh_jid=123`). For those, right-click a job link and copy its address, or view the page source and search for `greenhouse`, `lever`, `ashby`, `myworkdayjobs` or `icims`.
 2. Add the line to `companies.yaml`. Check it with `python -m jobbot --dry-run --once` (see step 4), then restart the bot.
 
 ---

@@ -17,6 +17,7 @@ COMPANIES = yaml.safe_load((ROOT / "companies.yaml").read_text(encoding="utf-8")
 REQUIRED = {
     "greenhouse": ["slug"], "lever": ["slug"], "ashby": ["slug"], "smartrecruiters": ["slug"],
     "workday": ["tenant", "host", "site"], "github": ["url", "category"], "frogg": ["url", "category"],
+    "icims": ["host"],
 }
 
 
@@ -30,6 +31,8 @@ def test_company_entry_is_valid(entry):
         assert entry["category"] in ("internship", "newgrad")
     if entry["platform"] == "workday":
         assert str(entry["host"]).startswith("wd"), "host looks like wd1, wd3, wd5..."
+    if entry["platform"] == "icims":
+        assert "/" not in entry["host"], "host is just the domain, e.g. careers-acme.icims.com"
 
 
 def test_no_duplicate_sources():

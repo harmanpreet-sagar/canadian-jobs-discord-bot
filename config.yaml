@@ -18,6 +18,7 @@ intervals:
   ashby: 5
   smartrecruiters: 10
   workday: 15     # ~70 companies, several searches each, so checked less often
+  icims: 15       # HTML pages, several searches each
   github: 15
   frogg: 15
   amazon: 10
@@ -37,12 +38,13 @@ us_sponsorship: drop_no
 concurrency:
   workday: 2       # per Workday server cluster (wd1, wd3, ...); clusters run side by side
   smartrecruiters: 3
+  icims: 2         # all iCIMS sites share one limit
 
 # On first sight of a company, post jobs from the last N days (0 = post nothing, just remember them).
 backfill_days: 0
 
-# Ignore postings older than this, e.g. old jobs that only just became visible.
-max_age_days: 30
+# Ignore postings older than this many days (old jobs are rarely worth applying to).
+max_age_days: 7
 
 # Hour of the day (local time, 24h) for the daily summary in the status channel.
 summary_hour: 19

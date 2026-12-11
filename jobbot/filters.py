@@ -324,7 +324,7 @@ STRONG_TECH = [
     "interaction design", "visual designer", "product manager", "product management",
     "product owner", "product analyst", "product associate", "product strategist",
     "product strategy", "product operations", "product solutions", "offering management", "apm",
-    "technical program",
+    "technical program", "platform engineer", "platform engineering",
     "engineering", "hardware", "electrical", "electronics", "systems", "system", "platform",
     "game", "graphics", "research scientist", "research engineer", "researcher", "robot",
     "research intern", "solutions engineer", "solutions architect", "sales engineer",
