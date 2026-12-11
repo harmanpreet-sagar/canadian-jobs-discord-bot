@@ -50,7 +50,7 @@ Never commit `.env` or share it.
 ### 3.2 `config.yaml` (settings)
 
 | Key | What it does |
-|---|---|
+| --- | --- |
 | `countries` | Countries to keep: `[CA, US]`. |
 | `channels.internship.role_id` | Role ID pinged on internship posts. Blank = no ping. |
 | `channels.newgrad.role_id` | Role ID pinged on new-grad posts. Blank = no ping. |
@@ -89,7 +89,7 @@ To pause a source without deleting it, add `disabled: true` to its line.
 2. Look at the address bar. It tells you the platform and the slug:
 
 | URL looks like | platform | what to copy |
-|---|---|---|
+| --- | --- | --- |
 | `boards.greenhouse.io/<slug>` or `job-boards.greenhouse.io/<slug>` | `greenhouse` | `slug` |
 | `jobs.lever.co/<slug>` | `lever` | `slug` |
 | `jobs.ashbyhq.com/<slug>` | `ashby` | `slug` |
@@ -99,8 +99,8 @@ To pause a source without deleting it, add `disabled: true` to its line.
 Example: `https://acme.wd3.myworkdayjobs.com/en-US/AcmeCareers/job/...` becomes
 `- {name: Acme, platform: workday, tenant: acme, host: wd3, site: AcmeCareers}`.
 
-3. Some companies embed the board in their own site (e.g. `acme.com/careers?gh_jid=123`). For those, right-click a job link and copy its address, or view the page source and search for `greenhouse`, `lever`, `ashby` or `myworkdayjobs`.
-4. Add the line to `companies.yaml`. Check it with `python -m jobbot --dry-run --once` (see step 4), then restart the bot.
+1. Some companies embed the board in their own site (e.g. `acme.com/careers?gh_jid=123`). For those, right-click a job link and copy its address, or view the page source and search for `greenhouse`, `lever`, `ashby` or `myworkdayjobs`.
+2. Add the line to `companies.yaml`. Check it with `python -m jobbot --dry-run --once` (see step 4), then restart the bot.
 
 ---
 
@@ -109,21 +109,27 @@ Example: `https://acme.wd3.myworkdayjobs.com/en-US/AcmeCareers/job/...` becomes
 1. **Install Python 3.11 or newer** from <https://www.python.org/downloads/>. On the first installer screen, tick **"Add python.exe to PATH"**.
 2. **Open PowerShell in the project folder.** In File Explorer, open the folder, then click the address bar, type `powershell` and press Enter.
 3. **Create the virtual environment and install the dependencies:**
+
    ```powershell
    python -m venv .venv
    .\.venv\Scripts\Activate.ps1
    pip install -r requirements.txt
    ```
+
    If PowerShell says running scripts is disabled, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, answer `Y`, and try again.
 4. **Test without posting anything:**
+
    ```powershell
    python -m jobbot --dry-run --once
    ```
+
    This runs one check cycle and prints the jobs from the last day that match, so you can see what the bot finds before it posts anything. It uses a throwaway database, so it never affects what the real run posts. A full cycle takes a few minutes (Workday and Microsoft are slow). Errors about a single company are fine for now (see Troubleshooting).
 5. **Real run:**
+
    ```powershell
    python -m jobbot
    ```
+
    On the first run the bot records the jobs that are already open **without posting them**, so the channels don't get flooded. After that, only new postings show up. Press `Ctrl+C` to stop.
 
 The bot creates `jobbot.db` next to `config.yaml`. This file remembers what has already been posted. If you delete it, the bot starts fresh and silently re-records existing jobs.
@@ -135,9 +141,11 @@ The bot creates `jobbot.db` next to `config.yaml`. This file remembers what has 
 The bot only runs while the PC is on and you're logged in.
 
 1. **Register the start-up task** (run once, from the project folder; no admin needed):
+
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\deploy\install-task.ps1 -StartNow
    ```
+
    This creates a Task Scheduler task called **JobBot**. It starts `deploy\start-jobbot.ps1` hidden every time you log on.
    - The start script runs the bot and restarts it 30 seconds after any crash.
    - Output is appended to `logs\jobbot.log`.
@@ -145,11 +153,13 @@ The bot only runs while the PC is on and you're logged in.
    - Running the install command again is safe; it just updates the task.
 2. **Keep the PC from sleeping.** Go to **Settings** → **System** → **Power & battery** → **Screen and sleep**. Set **"When plugged in, put my device to sleep after"** to **Never**. Turning off the screen is fine. On a laptop, also keep it plugged in and set the lid-close action to "Do nothing" (Control Panel → Power Options → "Choose what closing the lid does").
 3. **Useful commands:**
+
    ```powershell
    Get-Content .\logs\jobbot.log -Tail 50 -Wait                   # watch the log
    Stop-ScheduledTask JobBot; Start-ScheduledTask JobBot           # restart (e.g. after editing config)
    powershell -ExecutionPolicy Bypass -File .\deploy\install-task.ps1 -Uninstall   # remove the task
    ```
+
    Don't also run `python -m jobbot` by hand while the task is running. Two copies would post duplicates.
 
 ---
@@ -169,35 +179,48 @@ Use this if you don't want to leave a PC on.
    4. **SSH keys:** choose **Generate a key pair** and **download the private key** (e.g. `jobbot.key`), or upload your own public key.
    5. Click **Create**. When the instance is running, copy its **Public IP address**.
 3. **SSH in** from PowerShell on your PC:
+
    ```powershell
    ssh -i C:\path\to\jobbot.key ubuntu@<PUBLIC_IP>
    ```
+
    If SSH complains the key is too open, fix its permissions with `icacls C:\path\to\jobbot.key /inheritance:r /grant:r "$($env:USERNAME):R"`.
 4. **Install the basics** (on the VM):
+
    ```bash
    sudo apt-get update && sudo apt-get install -y python3-venv git
    ```
+
 5. **Copy the project to the VM** as `/home/ubuntu/jobbot`. Use either option:
    - **Git** (if the project is in a repo): `git clone <your-repo-url> ~/jobbot`
    - **scp** from your PC: open PowerShell in the folder *containing* the project folder and run:
+
      ```powershell
      scp -i C:\path\to\jobbot.key -r .\jobbot ubuntu@<PUBLIC_IP>:/home/ubuntu/
      ```
+
      Leave out `.venv`, `logs` and `jobbot.db` if you can (delete or move them first). The VM builds its own `.venv`, and a copied `jobbot.db` just carries over what's already been posted.
 6. **Create `.env` on the VM** (if you didn't copy it):
+
    ```bash
    cd ~/jobbot && cp .env.example .env && nano .env     # paste webhook URLs, Ctrl+O Enter, Ctrl+X
    ```
+
 7. **Run the setup script.** It installs the packages, creates `.venv`, installs the requirements, and installs and enables the systemd service:
+
    ```bash
    bash ~/jobbot/deploy/setup-oracle.sh
    ```
+
    It's safe to run again at any time. The service (`deploy/jobbot.service`) starts at boot and restarts the bot 30 seconds after any crash.
    To test first, stop the service with `sudo systemctl stop jobbot` and run:
+
    ```bash
    cd ~/jobbot && .venv/bin/python -m jobbot --dry-run --once
    ```
+
 8. **Day-to-day commands:**
+
    ```bash
    journalctl -u jobbot -f              # live logs (Ctrl+C to stop watching)
    journalctl -u jobbot --since today   # today's logs
@@ -205,11 +228,13 @@ Use this if you don't want to leave a PC on.
    sudo systemctl status jobbot         # is it running?
    sudo systemctl stop jobbot           # stop
    ```
+
 9. **Updating the code:**
    - **git:** `cd ~/jobbot && git pull`
    - **scp:** re-copy the changed files.
 
    Then run:
+
    ```bash
    bash ~/jobbot/deploy/setup-oracle.sh    # picks up new requirements and restarts
    ```
@@ -238,7 +263,7 @@ Oracle may reclaim Always Free instances that sit almost completely idle for a l
 ## 8. Troubleshooting
 
 | Problem | Cause and fix |
-|---|---|
+| --- | --- |
 | **Nothing gets posted** | Expected at first. The first sighting of every company is recorded silently. Posts appear when *new* jobs are published. To see something right away, set `backfill_days: 3`, delete `jobbot.db`, and restart. Also run `--dry-run --once` to confirm that jobs match. |
 | **Post appears but the role isn't pinged** | The role isn't mentionable (turn on "Allow anyone to @mention this role"), or `role_id` is wrong or unquoted. Copy the ID again with Developer Mode. |
 | **One company keeps failing** | It probably changed platforms or its slug changed. Find the current board (see 3.4) and update or remove its line in `companies.yaml`. |
