@@ -22,7 +22,7 @@ import re
 
 import aiohttp
 
-from ..models import USER_AGENT, FetchError, Job, html_to_text, log, parse_time
+from ..models import USER_AGENT, FetchError, Job, RateLimited, html_to_text, log, parse_time
 
 NAME = "google"
 
@@ -50,6 +50,8 @@ async def _get_page(session: aiohttp.ClientSession, params: list[tuple[str, str]
     try:
         async with session.get(RESULTS_URL, params=params, headers={"User-Agent": USER_AGENT},
                                timeout=aiohttp.ClientTimeout(total=30)) as r:
+            if r.status == 429:   # asked to slow down: retry next cycle, not a failure
+                raise RateLimited(f"HTTP 429 from {RESULTS_URL}")
             if r.status != 200:
                 raise FetchError(f"HTTP {r.status} from {RESULTS_URL}")
             text = await r.text()

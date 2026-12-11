@@ -8,7 +8,7 @@ import asyncio
 
 import aiohttp
 
-from ..models import USER_AGENT, FetchError, Job, parse_time
+from ..models import USER_AGENT, FetchError, Job, RateLimited, parse_time
 
 NAME = "github"
 SPONSOR = {"Offers Sponsorship": "yes", "Does Not Offer Sponsorship": "no", "U.S. Citizenship is Required": "no"}
@@ -27,6 +27,8 @@ async def fetch(session, entry):
         async with session.get(url, headers=headers, timeout=aiohttp.ClientTimeout(total=300)) as r:
             if r.status == 304 and cached:
                 return cached[1]
+            if r.status == 429:   # asked to slow down: retry next cycle, not a failure
+                raise RateLimited(f"HTTP 429 from {url}")
             if r.status != 200:
                 raise FetchError(f"HTTP {r.status} from {url}")
             data = await r.json(content_type=None)

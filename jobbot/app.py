@@ -205,6 +205,10 @@ class JobBot:
                 log.debug("Detail fetch failed for %s: %s", job.url, e)
 
     async def source_failed(self, key: str, error: str):
+        if "HTTP 429" in error:
+            # A rate limit wrapped in another error: the source is fine, so don't count or alert.
+            log.info("%s rate limited, retrying next cycle: %s", key, error)
+            return
         failures = self.store.source_failed(key, error)
         log.warning("%s failed (%d in a row): %s", key, failures, error)
         if failures >= ALERT_AFTER_FAILURES and self.store.mark_alerted(key):
@@ -264,8 +268,13 @@ class JobBot:
                 tasks.append(self.daily_summary_loop())
                 token = os.getenv("DISCORD_BOT_TOKEN", "").strip()
                 if token and not self.dry_run:
-                    from .commands import run_commands   # needs discord.py; only loaded when used
-                    tasks.append(run_commands(self.store, token))
+                    try:
+                        from .commands import run_commands   # needs discord.py; only loaded when used
+                        tasks.append(run_commands(self.store, token))
+                    except ImportError:
+                        # The command is optional: keep posting jobs even if discord.py is missing.
+                        log.error("DISCORD_BOT_TOKEN is set but discord.py isn't installed, so /jobbot "
+                                  "is off. Run deploy/setup-oracle.sh (or pip install -r requirements.txt).")
             await asyncio.gather(*tasks)
 
 

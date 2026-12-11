@@ -33,3 +33,14 @@ def test_rate_limit_pauses_the_cluster(monkeypatch):
     with pytest.raises(RateLimited):     # a different cluster is still tried
         asyncio.run(workday.fetch(None, other))
     assert len(calls) == 2
+
+
+def test_wrapped_429_is_not_a_failure():
+    # A source that wraps a 429 in its own error must not count toward the failure alert.
+    from jobbot.app import JobBot
+    from jobbot.store import Store
+
+    bot = JobBot.__new__(JobBot)          # skip __init__: only the store is needed here
+    bot.store = Store(":memory:")
+    asyncio.run(bot.source_failed("workday:X:site", "Workday search failed for X: HTTP 429 from https://x"))
+    assert bot.store.db.execute("SELECT COUNT(*) FROM sources").fetchone()[0] == 0

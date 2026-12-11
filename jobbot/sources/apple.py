@@ -26,7 +26,7 @@ import re
 
 import aiohttp
 
-from ..models import USER_AGENT, FetchError, Job, html_to_text, log, parse_time
+from ..models import USER_AGENT, FetchError, Job, RateLimited, html_to_text, log, parse_time
 
 NAME = "apple"
 
@@ -47,6 +47,8 @@ async def _loader_data(session: aiohttp.ClientSession, url: str, params=None) ->
     try:
         async with session.get(url, params=params, headers={"User-Agent": USER_AGENT},
                                timeout=aiohttp.ClientTimeout(total=30)) as r:
+            if r.status == 429:   # asked to slow down: retry next cycle, not a failure
+                raise RateLimited(f"HTTP 429 from {url}")
             if r.status != 200:
                 raise FetchError(f"HTTP {r.status} from {url}")
             text = await r.text()
