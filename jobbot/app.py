@@ -77,8 +77,9 @@ def summary_text(h: dict, max_names: int = 10) -> str:
     failing = ", ".join(names) or "none"
     if h["failing"] > len(names):
         failing += f", +{h['failing'] - len(names)} more"
+    limited = f" {h['limited']} paused by rate limits or maintenance, will retry." if h.get("limited") else ""
     return (f"📊 Daily summary: {h['posted_today']} jobs posted today, "
-            f"{h['sources']} sources tracked, {h['failing']} failing ({failing}).")
+            f"{h['sources']} sources tracked, {h['failing']} failing ({failing}).{limited}")
 
 
 def source_key(entry: dict) -> str:
@@ -124,8 +125,9 @@ class JobBot:
         try:
             jobs = await module.fetch(session, entry)
         except RateLimited as e:
-            # The site asked us to slow down; that's not a broken source, so no failure count.
+            # The site asked us to slow down (or is down for maintenance); not a broken source.
             log.info("%s rate limited, retrying next cycle: %s", key, e)
+            self.store.source_limited(key, str(e))
             return
         except (FetchError, aiohttp.ClientError, asyncio.TimeoutError, KeyError, ValueError) as e:
             await self.source_failed(key, str(e))
@@ -248,6 +250,7 @@ class JobBot:
         if "HTTP 429" in error:
             # A rate limit wrapped in another error: the source is fine, so don't count or alert.
             log.info("%s rate limited, retrying next cycle: %s", key, error)
+            self.store.source_limited(key, error)
             return
         failures = self.store.source_failed(key, error)
         log.warning("%s failed (%d in a row): %s", key, failures, error)

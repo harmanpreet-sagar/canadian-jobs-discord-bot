@@ -29,8 +29,14 @@ NAME = "workday"
 QUERIES = ["intern", "co-op", "new grad", "graduate", "student"]
 PAGE = 20          # Workday's maximum page size
 MAX_PAGES = 10     # safety cap per query
-PAUSE = 1.0        # seconds between requests to the same company
-COOLDOWN = 20 * 60  # after a "too many requests", leave that server cluster alone this long
+# Workday throttles cloud servers (like the Oracle VM) much harder than home connections and
+# answers bursts with HTTP 429. Companies on one cluster are checked one at a time, so this
+# pause spreads a cluster's searches over the hour instead of firing them back to back:
+# the busiest cluster (wd3, ~28 companies x 5 searches) takes about 20 minutes per cycle.
+PAUSE = 8.0
+# After a 429 or a maintenance page, leave the whole cluster alone for longer than one check
+# interval (60 min), so the next cycle skips it instead of hitting it again straight away.
+COOLDOWN = 65 * 60
 
 # Server cluster (wd1, wd3, ...) -> time.monotonic() until which we don't contact it.
 _cooldown_until: dict[str, float] = {}
@@ -88,7 +94,8 @@ async def fetch(session, entry):
         for page in range(MAX_PAGES):
             body = {"appliedFacets": {}, "limit": PAGE, "offset": page * PAGE, "searchText": q}
             try:
-                data = await get_json(session, url, method="POST", json=body,
+                # No quick retries: a retry seconds after a 429 only deepens the block.
+                data = await get_json(session, url, method="POST", json=body, retries=0,
                                       headers={"Content-Type": "application/json"})
             except FetchError as e:
                 error = e

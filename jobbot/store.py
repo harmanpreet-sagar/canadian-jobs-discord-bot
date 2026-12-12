@@ -55,6 +55,9 @@ class Store:
         # Columns added after the first release. CREATE TABLE IF NOT EXISTS leaves an existing
         # database alone, so add any that are missing.
         self._add_columns("seen", {"campus_key": "TEXT", "campus": "INTEGER NOT NULL DEFAULT 0"})
+        # When a source was last turned away by a rate limit or maintenance page (NULL once it
+        # works again). Those sources aren't broken, so they're reported apart from failures.
+        self._add_columns("sources", {"limited_at": "REAL"})
         self._add_columns("posts", {"posted": "INTEGER NOT NULL DEFAULT 1",
                                     "url_key": "TEXT", "fuzzy_key": "TEXT"})
         self.db.executescript(
@@ -156,8 +159,19 @@ class Store:
         self.db.execute(
             "INSERT INTO sources (source_key, seeded, last_ok, failures, alerted, last_count) "
             "VALUES (?, 1, ?, 0, 0, ?) ON CONFLICT(source_key) DO UPDATE SET "
-            "seeded = 1, last_ok = excluded.last_ok, failures = 0, alerted = 0, last_count = excluded.last_count",
+            "seeded = 1, last_ok = excluded.last_ok, failures = 0, alerted = 0, "
+            "last_count = excluded.last_count, limited_at = NULL",
             (source_key, time.time(), count))
+        self.db.commit()
+
+    def source_limited(self, source_key: str, reason: str):
+        """The site asked us to slow down (or is down for maintenance). Clears any failure
+        count, since a source that only gets rate limited isn't broken."""
+        self.db.execute(
+            "INSERT INTO sources (source_key, last_error, limited_at) VALUES (?, ?, ?) "
+            "ON CONFLICT(source_key) DO UPDATE SET failures = 0, alerted = 0, "
+            "last_error = excluded.last_error, limited_at = excluded.limited_at",
+            (source_key, reason[:300], time.time()))
         self.db.commit()
 
     def source_failed(self, source_key: str, error: str) -> int:
@@ -182,5 +196,6 @@ class Store:
             "SELECT posted FROM stats WHERE day = ?", (time.strftime("%Y-%m-%d"),)).fetchone()
         failing_names = [r[0] for r in self.db.execute(
             "SELECT source_key FROM sources WHERE failures >= 3 ORDER BY source_key LIMIT 25")]
-        return {"sources": total or 0, "failing": failing or 0,
+        limited = self.db.execute("SELECT COUNT(*) FROM sources WHERE limited_at IS NOT NULL").fetchone()[0]
+        return {"sources": total or 0, "failing": failing or 0, "limited": limited,
                 "failing_names": failing_names, "posted_today": posted_today[0] if posted_today else 0}

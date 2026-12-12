@@ -273,3 +273,46 @@ def test_dropped_connection_is_retried_not_a_crash(monkeypatch, drops, sent, cal
     intern.category, intern.country = "internship", "CA"
     assert asyncio.run(poster.post_job(intern, None)) is sent
     assert session.calls == calls
+
+
+# ------------------------------------------------------------------ Workday blocking
+
+def test_maintenance_page_pauses_instead_of_failing(monkeypatch):
+    """Workday redirects to community.workday.com/maintenance-page during planned downtime."""
+    from jobbot import models
+    from jobbot.models import RateLimited, get_json
+
+    class Resp:
+        status, url = 200, "https://community.workday.com/maintenance-page"
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *exc):
+            return False
+
+    class Session:
+        def request(self, *args, **kwargs):
+            return Resp()
+
+    with pytest.raises(RateLimited, match="maintenance"):
+        asyncio.run(get_json(Session(), "https://rbc.wd3.myworkdayjobs.com/wday/cxs/rbc/X/jobs"))
+
+
+def test_old_failures_clear_once_a_source_is_only_rate_limited():
+    # Sources that failed before the 429 fix kept "failing" forever while they were only
+    # rate limited after it, which is where the summary's 38 came from.
+    store = Store(":memory:")
+    for _ in range(5):
+        store.source_failed("workday:RBC:RBCGLOBAL1", "HTTP 429")
+    assert store.health()["failing"] == 1
+    store.source_limited("workday:RBC:RBCGLOBAL1", "HTTP 429")
+    h = store.health()
+    assert (h["failing"], h["limited"]) == (0, 1)
+    store.source_ok("workday:RBC:RBCGLOBAL1", 3)
+    assert store.health()["limited"] == 0
+
+
+def test_summary_mentions_paused_sources():
+    text = summary_text({"posted_today": 9, "sources": 254, "failing": 0, "limited": 38, "failing_names": []})
+    assert "38 paused by rate limits or maintenance" in text

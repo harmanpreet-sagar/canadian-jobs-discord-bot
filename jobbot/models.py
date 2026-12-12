@@ -131,9 +131,16 @@ async def get_json(session: aiohttp.ClientSession, url: str, *, method: str = "G
                         continue
                 if r.status == 429:
                     raise RateLimited(f"HTTP 429 from {url}")
+                # Sites down for planned maintenance (Workday does this most weekends) redirect
+                # to a status page. The source isn't broken, so treat it like a rate limit.
+                if "maintenance" in str(r.url).lower():
+                    raise RateLimited(f"down for maintenance: {url}")
                 if r.status != 200:
                     raise FetchError(f"HTTP {r.status} from {url}")
-                return await r.json(content_type=None)
+                try:
+                    return await r.json(content_type=None)
+                except ValueError as e:     # an HTML error page instead of JSON
+                    raise FetchError(f"not JSON from {url}") from e
         except (aiohttp.ClientError, asyncio.TimeoutError) as e:
             if attempt < retries:
                 await asyncio.sleep(delay)

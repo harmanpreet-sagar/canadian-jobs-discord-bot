@@ -43,4 +43,5 @@ def test_wrapped_429_is_not_a_failure():
     bot = JobBot.__new__(JobBot)          # skip __init__: only the store is needed here
     bot.store = Store(":memory:")
     asyncio.run(bot.source_failed("workday:X:site", "Workday search failed for X: HTTP 429 from https://x"))
-    assert bot.store.db.execute("SELECT COUNT(*) FROM sources").fetchone()[0] == 0
+    failures, limited = bot.store.db.execute("SELECT failures, limited_at FROM sources").fetchone()
+    assert failures == 0 and limited is not None     # recorded as paused, not as failing
