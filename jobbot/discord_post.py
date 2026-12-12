@@ -53,18 +53,26 @@ class Poster:
         self.lock = asyncio.Lock()
 
     async def _send(self, webhook: str, payload: dict) -> bool:
-        for _ in range(5):
-            async with self.session.post(webhook, json=payload, params={"wait": "true"}) as r:
-                if r.status == 429:
-                    data = await r.json(content_type=None)
-                    await asyncio.sleep(float(data.get("retry_after", 1)) + 0.25)
-                    continue
-                if r.status >= 400:
-                    log.error("Webhook error %s: %s", r.status, (await r.text())[:300])
-                    return False
-                # Stay well under the 5 requests / 2 s webhook limit.
-                await asyncio.sleep(0.5)
-                return True
+        """Send one message. Returns False (never raises) if Discord can't be reached or
+        refuses it, so one bad post can't stop the rest of a batch."""
+        for attempt in range(5):
+            try:
+                async with self.session.post(webhook, json=payload, params={"wait": "true"},
+                                             timeout=aiohttp.ClientTimeout(total=30)) as r:
+                    if r.status == 429:
+                        data = await r.json(content_type=None)
+                        await asyncio.sleep(float(data.get("retry_after", 1)) + 0.25)
+                        continue
+                    if r.status >= 400:
+                        log.error("Webhook error %s: %s", r.status, (await r.text())[:300])
+                        return False
+                    # Stay well under the 5 requests / 2 s webhook limit.
+                    await asyncio.sleep(0.5)
+                    return True
+            except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as e:
+                # Connection dropped, timed out or a garbled reply: wait a little and try again.
+                log.warning("Couldn't reach Discord (attempt %d of 5): %s", attempt + 1, e or type(e).__name__)
+                await asyncio.sleep(2 * (attempt + 1))
         return False
 
     async def post_job(self, job: Job, sponsorship: str | None) -> bool:

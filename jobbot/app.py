@@ -24,6 +24,7 @@ from dotenv import load_dotenv
 from .discord_post import Poster
 from .filters import Filters, job_level, sponsorship_status, uk_restricted
 from .models import FetchError, Job, RateLimited
+from .pages import fetch_page_text
 from .sources import load_sources
 from .store import Store
 
@@ -68,6 +69,16 @@ def load_settings() -> tuple[dict, list[dict]]:
         channels[category] = channels[category] or {}
         channels[category]["webhook"] = os.getenv(env_var, "").strip()
     return cfg, companies
+
+
+def summary_text(h: dict, max_names: int = 10) -> str:
+    """The daily summary line. Names up to `max_names` failing sources and counts the rest."""
+    names = h["failing_names"][:max_names]
+    failing = ", ".join(names) or "none"
+    if h["failing"] > len(names):
+        failing += f", +{h['failing'] - len(names)} more"
+    return (f"📊 Daily summary: {h['posted_today']} jobs posted today, "
+            f"{h['sources']} sources tracked, {h['failing']} failing ({failing}).")
 
 
 def source_key(entry: dict) -> str:
@@ -129,7 +140,13 @@ class JobBot:
             cutoff = datetime.now(timezone.utc) - self.backfill
             recent = [j for j in new_jobs if self.backfill and j.posted_at and j.posted_at >= cutoff]
             recent_keys = {j.key for j in recent}
-            self.store.mark([j for j in new_jobs if j.key not in recent_keys], posted=False)
+            quiet = [j for j in new_jobs if j.key not in recent_keys]
+            self.store.mark(quiet, posted=False)
+            # Not posted, but /jobbot should still find the ones that match.
+            for job in quiet:
+                ok, sponsorship = self.quick_match(job)
+                if ok:
+                    self.store.save_match(job, sponsorship, posted=False)
             new_jobs = recent
             log.info("Seeded %s with %d existing jobs", key, len(jobs))
 
@@ -147,14 +164,16 @@ class JobBot:
         self.store.mark([j for j, (ok, _) in zip(jobs, results) if not ok], posted=False)
 
         for job, sponsorship in keep:
-            # The same job often appears on a company board and a community list.
+            # The same job often appears on a company board and a community list, or once
+            # per campus ("Software Engineer - NC State"). /jobbot already has the first copy.
             if self.store.already_posted(job):
                 self.store.mark([job], posted=False)
                 continue
             posted = await self.poster.post_job(job, sponsorship)
             if posted:
                 log.info("Posted [%s] %s - %s", job.category, job.company, job.title)
-                self.store.save_post(job, sponsorship)
+            # Kept for /jobbot even if Discord refused the post.
+            self.store.save_match(job, sponsorship, posted=posted)
             # Saved after each post (and even if Discord failed), so a crash or a
             # single bad job never causes repeats or blocks the rest.
             self.store.mark([job], posted=posted)
@@ -193,14 +212,35 @@ class JobBot:
                 return False, None
         return True, sponsorship
 
+    def quick_match(self, job: Job) -> tuple[bool, str | None]:
+        """The same checks as evaluate() but with no extra requests: used for the jobs a new
+        source already has, which aren't posted but should still show up in /jobbot."""
+        if not (job_level(job.title) or job.extra.get("forced_category")):
+            return False, None
+        if not self.filters.classify(job):
+            return False, None
+        if job.posted_at and datetime.now(timezone.utc) - job.posted_at > self.max_age:
+            return False, None
+        if self.cfg.get("us_sponsorship", "drop_no") == "off":
+            return True, None
+        if job.country == "US":
+            sponsorship = sponsorship_status(job)
+            return sponsorship != "no", sponsorship
+        return not (job.country == "UK" and uk_restricted(job)), None
+
     async def fetch_details(self, session, entry, module, job: Job):
-        """Fill in locations/description from the job's own page (one extra request)."""
+        """Fill in locations/description from the job's own page (one extra request).
+
+        Sources without a detail API (community lists) fall back to reading the posting's
+        own page, so citizenship and clearance wording can still be caught."""
         async with self.detail_limit:
             try:
                 if hasattr(module, "enrich"):
                     await module.enrich(session, entry, job)
                 elif hasattr(module, "fetch_description"):
                     job.description = await module.fetch_description(session, entry, job)
+                else:
+                    job.description = await fetch_page_text(session, job.url)
             except (FetchError, aiohttp.ClientError, asyncio.TimeoutError, KeyError) as e:
                 log.debug("Detail fetch failed for %s: %s", job.url, e)
 
@@ -250,11 +290,7 @@ class JobBot:
             if target <= now:
                 target += timedelta(days=1)
             await asyncio.sleep((target - now).total_seconds())
-            h = self.store.health()
-            failing = ", ".join(h["failing_names"][:10]) or "none"
-            await self.poster.post_status(
-                f"📊 Daily summary: {h['posted_today']} jobs posted today, "
-                f"{h['sources']} sources tracked, {h['failing']} failing ({failing}).")
+            await self.poster.post_status(summary_text(self.store.health()))
 
     async def run(self, once: bool = False):
         connector = aiohttp.TCPConnector(limit=32)

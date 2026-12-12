@@ -16,6 +16,13 @@ log = logging.getLogger("jobbot")
 USER_AGENT = "Mozilla/5.0 (compatible; jobbot/1.0; personal job alerts)"
 
 
+# Title pieces: "Engineer - Mines Spring 2027", "Engineer (University of Dayton)", "Engineer, Penn State".
+RX_TITLE_PARTS = re.compile(r"\s+[-–—|]\s+|\s*[(),]\s*")
+RX_SCHOOL = re.compile(
+    r"\b(university|college|institute|polytechnic|campus|mines|\w+ state(?! street))\b", re.I)
+RX_TERM_WORDS = re.compile(r"\b(summer|fall|autumn|winter|spring)?\s*20\d\d\b", re.I)
+
+
 @dataclass
 class Job:
     source: str                 # platform name, e.g. "greenhouse", "amazon"
@@ -45,6 +52,20 @@ class Job:
         norm = lambda s: re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
         loc = norm(self.locations[0]) if self.locations else ""
         return f"{norm(self.company)}|{norm(self.title)}|{loc}"
+
+    @property
+    def campus_key(self) -> tuple[str, bool]:
+        """(company + title without any school or term suffix, whether a school was removed).
+
+        Some employers post one copy per campus ("Entry Level Software Engineer - NC State
+        Spring 2027", "... - University of Dayton"); they all share this key. The flag keeps
+        ordinary same-title jobs in different cities apart: they only match a campus copy.
+        """
+        norm = lambda s: re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+        parts = [p for p in RX_TITLE_PARTS.split(self.title) if p and p.strip()]
+        kept = [p for p in parts if not RX_SCHOOL.search(p)]
+        base = RX_TERM_WORDS.sub(" ", " ".join(kept or parts))
+        return f"{norm(self.company)}|{norm(base)}", len(kept) < len(parts)
 
     @property
     def url_key(self) -> str:

@@ -7,6 +7,7 @@ Tests with tricky cases live in tests/test_filters.py.
 from __future__ import annotations
 
 import re
+from datetime import date, timedelta
 from functools import lru_cache
 
 from .models import Job
@@ -307,6 +308,52 @@ def job_term(title: str) -> str | None:
     return f"{season} {m.group(6)}"
 
 
+# First month of each term. US "Spring" semesters start in January like Canadian "Winter".
+TERM_START_MONTH = {"winter": 1, "spring": 1, "summer": 5, "fall": 9, "autumn": 9}
+TERM_GRACE_DAYS = 31     # a term that started under a month ago may still be hiring
+
+
+def term_started(term: str | None, today: date | None = None) -> bool:
+    """True if a term like "Summer 2026" started more than a month ago (too late to apply)."""
+    m = re.fullmatch(r"(\w+) (20\d\d)", term or "")
+    if not m or m.group(1).lower() not in TERM_START_MONTH:
+        return False
+    start = date(int(m.group(2)), TERM_START_MONTH[m.group(1).lower()], 1)
+    return (today or date.today()) - start > timedelta(days=TERM_GRACE_DAYS)
+
+
+# ================================================================== not for us
+#
+# Titles that pass the level and role checks but aren't jobs a Canadian student or new grad
+# can take: UK apprenticeships (school-leaver schemes with residency rules), programmes for
+# returning interns only, PhD-only roles, and shift work.
+RX_NOT_FOR_US = re.compile(
+    r"\bapprentice(ship)?s?\b|\bapprenti\b|"
+    r"\breturning\s+interns?\b|\binterns?\s+returning\b|"
+    r"\b\d{1,2}\s*(am|pm)\s*[-–]\s*\d{1,2}\s*(am|pm)\b|\b([a-d]|night|day|weekend|evening)\s+shift\b|"
+    r"\bph\.?\s?d\b|\bdoctoral\b|\bdoctorate\b", re.I)
+# "PhD" is fine when undergraduates can apply too ("BS/MS/PhD").
+RX_UNDERGRAD_OK = re.compile(r"\b(bs|ba|b\.?sc?|bachelor'?s?|undergrad(uate)?)\b", re.I)
+# Seniority that only shows in the link: SimplifyJobs shortens "Full Stack Software
+# Engineer III" to "Full Stack Software Engineer", but the company's URL keeps "III".
+RX_URL_SENIOR = re.compile(
+    r"\b(senior|sr|staff|principal)\s+(software|data|full|front|back|machine|engineer|developer|analyst)|"
+    r"\b(engineer|developer|analyst|scientist)\s+(ii|iii|iv)\b", re.I)
+
+
+def not_for_us(job: Job) -> bool:
+    """True for apprenticeships, returning-intern-only, PhD-only and shift-work titles,
+    and for jobs whose link shows a senior level or "returning interns only"."""
+    title = job.title or ""
+    m = RX_NOT_FOR_US.search(title)
+    if m and not (re.match(r"ph|doct", m.group(0), re.I) and RX_UNDERGRAD_OK.search(title)):
+        return True
+    url_words = RX_URL_SEP.sub(" ", job.url or "")
+    if re.search(r"\breturning\s+interns?\b", url_words, re.I):
+        return True
+    return bool(RX_URL_SENIOR.search(url_words)) and not RX_EXPLICIT_NEWGRAD.search(title)
+
+
 # ================================================================== role
 
 # Any of these makes a title relevant, even next to a non-tech word
@@ -377,7 +424,10 @@ NON_TECH = [
     "finance", "financial analyst", "investment", "investments", "budget", "credit analyst",
     "graphic designer", "fashion", "interior design", "interior designer", "market research",
     "chemist", "chemistry", "biologist", "biology", "laboratory", "labor", "employment",
+    "global markets", "capital markets", "manufacturing",
 ]
+# "Business Developer" is a sales job; without this, "developer" would count as a tech word.
+RX_BUSINESS_DEV = re.compile(r"\bbusiness\s+develop\w*", re.I)
 
 
 class Filters:
@@ -393,6 +443,7 @@ class Filters:
     def role_ok(self, title: str) -> bool:
         if self.rx_extra_exclude and self.rx_extra_exclude.search(title):
             return False
+        title = RX_BUSINESS_DEV.sub("business development", title)
         # A specific tech word anywhere wins; generic ones (WEAK_TECH) don't beat a non-tech word.
         strong = [m.lower() for m in self.rx_strong.findall(title)]
         if any(w not in WEAK_TECH for w in strong):
@@ -415,10 +466,10 @@ class Filters:
             job.category = forced
         if job.category is None:
             return False
-        if not self.role_ok(job.title):
+        if not self.role_ok(job.title) or not_for_us(job):
             return False
         job.term = job_term(job.title) or job.extra.get("term")
-        return True
+        return not term_started(job.term)
 
 
 # ================================================================== sponsorship (US only)

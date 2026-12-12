@@ -33,7 +33,7 @@ class Store:
                 alerted      INTEGER NOT NULL DEFAULT 0,
                 last_count   INTEGER
             );
-            -- Details of posted jobs, for the /jobbot lookup command.
+            -- Details of matching jobs (posted in a channel or not), for the /jobbot command.
             CREATE TABLE IF NOT EXISTS posts (
                 key         TEXT PRIMARY KEY,
                 company     TEXT NOT NULL,
@@ -52,7 +52,25 @@ class Store:
             );
             """
         )
+        # Columns added after the first release. CREATE TABLE IF NOT EXISTS leaves an existing
+        # database alone, so add any that are missing.
+        self._add_columns("seen", {"campus_key": "TEXT", "campus": "INTEGER NOT NULL DEFAULT 0"})
+        self._add_columns("posts", {"posted": "INTEGER NOT NULL DEFAULT 1",
+                                    "url_key": "TEXT", "fuzzy_key": "TEXT"})
+        self.db.executescript(
+            """
+            CREATE INDEX IF NOT EXISTS seen_campus ON seen (campus_key) WHERE posted = 1;
+            CREATE INDEX IF NOT EXISTS posts_url ON posts (url_key);
+            CREATE INDEX IF NOT EXISTS posts_fuzzy ON posts (fuzzy_key);
+            """
+        )
         self.db.commit()
+
+    def _add_columns(self, table: str, columns: dict[str, str]):
+        have = {row[1] for row in self.db.execute(f"PRAGMA table_info({table})")}
+        for name, kind in columns.items():
+            if name not in have:
+                self.db.execute(f"ALTER TABLE {table} ADD COLUMN {name} {kind}")
 
     # ---------------------------------------------------------------- jobs
 
@@ -67,22 +85,26 @@ class Store:
         return set(keys) - found
 
     def already_posted(self, job: Job) -> bool:
-        """True if the same job was already posted from another source.
+        """True if the same job was already posted from another source or for another campus.
 
-        Matches on company + title + first location, or on the same apply link.
+        Matches on company + title + first location, on the same apply link, or on the same
+        company and title apart from a school suffix (see Job.campus_key).
         """
+        campus_key, is_campus = job.campus_key
         return self.db.execute(
-            "SELECT 1 FROM seen WHERE posted = 1 AND (fuzzy_key = ? OR url_key = ?) LIMIT 1",
-            (job.fuzzy_key, job.url_key),
+            "SELECT 1 FROM seen WHERE posted = 1 AND (fuzzy_key = ? OR url_key = ? "
+            "OR (campus_key = ? AND (campus = 1 OR ? = 1))) LIMIT 1",
+            (job.fuzzy_key, job.url_key, campus_key, int(is_campus)),
         ).fetchone() is not None
 
     def mark(self, jobs: list[Job], posted: bool):
         """Remember jobs as seen (and whether they were posted)."""
         now = time.time()
         self.db.executemany(
-            "INSERT INTO seen (key, fuzzy_key, url_key, posted, first_seen) VALUES (?, ?, ?, ?, ?) "
+            "INSERT INTO seen (key, fuzzy_key, url_key, campus_key, campus, posted, first_seen) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?) "
             "ON CONFLICT(key) DO UPDATE SET posted = MAX(posted, excluded.posted)",
-            [(j.key, j.fuzzy_key, j.url_key, int(posted), now) for j in jobs],
+            [(j.key, j.fuzzy_key, j.url_key, *j.campus_key, int(posted), now) for j in jobs],
         )
         if posted and jobs:
             day = time.strftime("%Y-%m-%d")
@@ -91,20 +113,27 @@ class Store:
                 "ON CONFLICT(day) DO UPDATE SET posted = posted + excluded.posted", (day, len(jobs)))
         self.db.commit()
 
-    def save_post(self, job: Job, sponsorship: str | None):
-        """Keep a posted job's details so /jobbot can list it later."""
+    def save_match(self, job: Job, sponsorship: str | None, posted: bool = True):
+        """Keep a matching job's details so /jobbot can list it, whether or not it was
+        posted in a channel. The same job from a second source is stored once."""
+        if not posted and self.db.execute(
+                "SELECT 1 FROM posts WHERE url_key = ? OR fuzzy_key = ? LIMIT 1",
+                (job.url_key, job.fuzzy_key)).fetchone():
+            return
         job_date = job.posted_at.timestamp() if job.posted_at else time.time()
         self.db.execute(
-            "INSERT OR REPLACE INTO posts VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            (job.key, job.company, job.title, job.url, " · ".join(job.locations),
-             job.country, job.category, sponsorship, job_date))
+            "INSERT OR REPLACE INTO posts (key, company, title, url, locations, country, category, "
+            "sponsorship, job_date, posted, url_key, fuzzy_key) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (job.key, job.company, job.title, job.url, " · ".join(job.locations), job.country,
+             job.category, sponsorship, job_date, int(posted), job.url_key, job.fuzzy_key))
         # Nobody looks up month-old jobs; keep the table small.
         self.db.execute("DELETE FROM posts WHERE job_date < ?", (time.time() - 60 * 86400,))
         self.db.commit()
 
     def recent_posts(self, days: int, country: str | None = None,
                      category: str | None = None) -> list[dict]:
-        """Posted jobs from the last `days` days, newest first. None means any."""
+        """Matching jobs from the last `days` days (posted in a channel or not), newest first.
+        None means any."""
         sql = "SELECT company, title, url, locations, country, category, sponsorship, job_date " \
               "FROM posts WHERE job_date >= ?"
         args: list = [time.time() - days * 86400]

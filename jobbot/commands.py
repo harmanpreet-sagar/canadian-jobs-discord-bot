@@ -1,4 +1,5 @@
-"""The /jobbot slash command: list recently posted jobs on demand.
+"""The /jobbot slash command: list recent matching jobs on demand, whether or not
+they were posted in a channel (e.g. jobs a source already had when the bot first saw it).
 
 Posting uses webhooks, which can't receive commands, so this part logs in as a real
 Discord bot (DISCORD_BOT_TOKEN in .env). It reads from the same database the posting
@@ -35,7 +36,7 @@ def _age(job_date: float) -> str:
 def format_jobs(jobs: list[dict], heading: str) -> list[discord.Embed]:
     """Pack jobs into as few embeds as possible; each embed is sent as its own message."""
     if not jobs:
-        return [discord.Embed(title=heading, description="No matching jobs were posted in that time.")]
+        return [discord.Embed(title=heading, description="No matching jobs in that time.")]
     shown = jobs[:MAX_JOBS]
     embeds, text = [], ""
     for job in shown:
@@ -60,7 +61,7 @@ def build_client(store: Store) -> discord.Client:
     client = discord.Client(intents=discord.Intents(guilds=True))
     tree = app_commands.CommandTree(client)
 
-    @tree.command(name="jobbot", description="Show recently posted internships and new grad jobs")
+    @tree.command(name="jobbot", description="Show recent internships and new grad jobs, posted in the channels or not")
     @app_commands.describe(country="Which country (default: all)",
                            days="How many days back (default: 3)",
                            role="Internships, new grad, or both (default: both)")

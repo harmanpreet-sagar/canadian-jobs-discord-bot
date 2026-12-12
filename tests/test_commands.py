@@ -23,10 +23,10 @@ def make_job(n, country="CA", category="internship", days_old=0.5):
 
 def test_recent_posts_filters():
     store = Store(":memory:")
-    store.save_post(make_job(1), None)
-    store.save_post(make_job(2, country="US"), "unknown")
-    store.save_post(make_job(3, category="newgrad"), None)
-    store.save_post(make_job(4, days_old=5), None)
+    store.save_match(make_job(1), None)
+    store.save_match(make_job(2, country="US"), "unknown")
+    store.save_match(make_job(3, category="newgrad"), None)
+    store.save_match(make_job(4, days_old=5), None)
 
     assert len(store.recent_posts(3)) == 3
     assert len(store.recent_posts(7)) == 4
@@ -36,16 +36,16 @@ def test_recent_posts_filters():
 
 def test_newest_first_and_old_rows_pruned():
     store = Store(":memory:")
-    store.save_post(make_job(1, days_old=2), None)
-    store.save_post(make_job(2, days_old=1), None)
-    store.save_post(make_job(3, days_old=90), None)   # pruned on save
+    store.save_match(make_job(1, days_old=2), None)
+    store.save_match(make_job(2, days_old=1), None)
+    store.save_match(make_job(3, days_old=90), None)   # pruned on save
     assert [j["company"] for j in store.recent_posts(30)] == ["Company 2", "Company 1"]
 
 
 def test_reply_fits_discord_limits():
     store = Store(":memory:")
     for n in range(120):
-        store.save_post(make_job(n), None)
+        store.save_match(make_job(n), None)
     embeds = format_jobs(store.recent_posts(3), "Internships · Canada · last 3 days")
     assert all(len(e.description) <= MAX_EMBED_TEXT for e in embeds)
     assert sum(e.description.count("**Company") for e in embeds) == MAX_JOBS
