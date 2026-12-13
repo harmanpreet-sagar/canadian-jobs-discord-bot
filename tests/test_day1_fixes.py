@@ -316,3 +316,33 @@ def test_old_failures_clear_once_a_source_is_only_rate_limited():
 def test_summary_mentions_paused_sources():
     text = summary_text({"posted_today": 9, "sources": 254, "failing": 0, "limited": 38, "failing_names": []})
     assert "38 paused by rate limits or maintenance" in text
+
+
+# ------------------------------------------------------------------ day 2: more lists, link keys
+
+def test_job_ids_in_the_query_keep_jobs_apart():
+    # Waymo, IBM and Greenhouse custom domains put the job id after "?"; dropping the whole
+    # query string made all of a company's jobs look like one.
+    a = job("Software Engineer Intern", url="https://careers.withwaymo.com/jobs?gh_jid=111&utm_source=Simplify")
+    b = job("Hardware Intern", url="https://careers.withwaymo.com/jobs?gh_jid=222", job_id="2")
+    assert a.url_key != b.url_key
+    # Tracking parameters and /application still don't matter.
+    c = job("Intern", url="https://job-boards.greenhouse.io/rescale/jobs/9/application?embed=true&ref=Simplify")
+    d = job("Intern", url="https://boards.greenhouse.io/rescale/jobs/9", job_id="3")
+    assert c.url_key == d.url_key
+
+
+def test_short_links_are_resolved_before_checking(monkeypatch):
+    async def fake_resolve(session, url):
+        return "https://careers.se.com/jobs/152107?lang=en-us"
+
+    monkeypatch.setattr("jobbot.app.resolve_url", fake_resolve)
+    j = job("Security Analyst Intern", ["Victoria, Canada"], url="https://go.vansh.nyc/1YU", category="internship")
+    j.extra["short_url"] = True
+    assert asyncio.run(make_bot().evaluate(None, {}, CommunityList([]), j))[0]
+    assert j.url == "https://careers.se.com/jobs/152107?lang=en-us"
+
+
+def test_mba_internships_are_dropped():
+    assert not FILTERS.classify(job("MBA Internship - Global Pricing & Product Reporting Analytics",
+                                    ["NYC"], category="internship"))

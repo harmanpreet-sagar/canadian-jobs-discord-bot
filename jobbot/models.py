@@ -20,6 +20,12 @@ USER_AGENT = "Mozilla/5.0 (compatible; jobbot/1.0; personal job alerts)"
 RX_TITLE_PARTS = re.compile(r"\s+[-–—|]\s+|\s*[(),]\s*")
 RX_SCHOOL = re.compile(
     r"\b(university|college|institute|polytechnic|campus|mines|\w+ state(?! street))\b", re.I)
+# Query parameters that track where a click came from or how a page displays, not which job.
+IGNORED_URL_PARAMS = {
+    "ref", "src", "source", "gh_src", "lever-source", "lever-origin", "lang", "locale", "icims",
+    "mode", "embed", "in_iframe", "mobile", "needsredirect", "nl", "fr", "ats", "s", "iis",
+    "iisn", "shared", "t", "domain", "jobpipeline", "trid", "codes",
+}
 RX_TERM_WORDS = re.compile(r"\b(summer|fall|autumn|winter|spring)?\s*20\d\d\b", re.I)
 
 
@@ -74,10 +80,18 @@ class Job:
         Community lists often link straight to the company board, so the same
         link from two sources means the same job.
         """
-        u = self.url.lower().split("?")[0].split("#")[0].rstrip("/")
-        u = re.sub(r"^https?://(www\.)?", "", u)
+        u, _, query = self.url.lower().split("#")[0].partition("?")
+        u = re.sub(r"^https?://(www\.)?", "", u.rstrip("/"))
         u = re.sub(r"/(en-us|fr-ca|en)/", "/", u)
-        return re.sub(r"/apply$", "", u)
+        u = re.sub(r"^job-boards\.greenhouse\.io/", "boards.greenhouse.io/", u)
+        u = re.sub(r"/(apply|application)$", "", u)
+        # Keep the query parameters that identify the job ("?gh_jid=123", "?jobId=148560"),
+        # or every job on boards like Waymo's or IBM's would share one key. Tracking and
+        # display parameters ("?utm_source=Simplify&ref=Simplify", "?lang=en-us") are dropped.
+        keep = sorted(p for p in query.split("&")
+                      if "=" in p and p.split("=")[0] not in IGNORED_URL_PARAMS
+                      and not p.startswith("utm_"))
+        return u + ("?" + "&".join(keep) if keep else "")
 
 
 def html_to_text(raw: str | None) -> str:

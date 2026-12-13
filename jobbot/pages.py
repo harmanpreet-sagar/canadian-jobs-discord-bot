@@ -28,6 +28,18 @@ RX_WORKDAY = re.compile(
 RX_GREENHOUSE = re.compile(r"greenhouse\.io/(?:embed/job_app\?for=)?(?P<board>[\w-]+)/jobs/(?P<id>\d+)")
 
 
+async def resolve_url(session: aiohttp.ClientSession, url: str) -> str:
+    """Follow a short link (go.vansh.nyc/1YU) to the real job page without downloading it.
+    Returns the original link if it can't be resolved."""
+    try:
+        async with session.head(url, allow_redirects=False, headers={"User-Agent": USER_AGENT},
+                                timeout=aiohttp.ClientTimeout(total=15)) as r:
+            location = r.headers.get("Location", "")
+            return location if r.status in (301, 302, 303, 307, 308) and location.startswith("http") else url
+    except (aiohttp.ClientError, asyncio.TimeoutError):
+        return url
+
+
 async def fetch_page_text(session: aiohttp.ClientSession, url: str) -> str | None:
     """Plain text of the job description at `url`, or None if it can't be read."""
     try:

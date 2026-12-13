@@ -6,6 +6,10 @@
 # --- Community lists (cover many companies not listed below) ---
 - {name: SimplifyJobs New Grad, platform: github, category: newgrad, url: "https://raw.githubusercontent.com/SimplifyJobs/New-Grad-Positions/dev/.github/scripts/listings.json"}
 - {name: SimplifyJobs Internships, platform: github, category: internship, url: "https://raw.githubusercontent.com/SimplifyJobs/Summer2026-Internships/dev/.github/scripts/listings.json"}
+# vanshb03's lists (the source of the "internships"/"new-grad" bot in the server). Same format as
+# SimplifyJobs, but many different jobs; links are go.vansh.nyc short links, resolved before posting.
+- {name: vanshb03 Internships, platform: github, category: internship, via: "Community list (vanshb03)", url: "https://raw.githubusercontent.com/vanshb03/Summer2027-Internships/dev/.github/scripts/listings.json"}
+- {name: vanshb03 New Grad, platform: github, category: newgrad, via: "Community list (vanshb03)", url: "https://raw.githubusercontent.com/vanshb03/New-Grad-2027/dev/.github/scripts/listings.json"}
 - {name: Frogg Canadian Internships, platform: frogg, category: internship, url: "https://raw.githubusercontent.com/seun-ipaye/frogg-canadian-internships/main/listings.json"}
 
 # --- Big Tech career sites (each has its own fetcher in jobbot/sources/) ---

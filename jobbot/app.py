@@ -24,7 +24,7 @@ from dotenv import load_dotenv
 from .discord_post import Poster
 from .filters import Filters, job_level, sponsorship_status, uk_restricted
 from .models import FetchError, Job, RateLimited
-from .pages import fetch_page_text
+from .pages import fetch_page_text, resolve_url
 from .sources import load_sources
 from .store import Store
 
@@ -187,6 +187,10 @@ class JobBot:
             return False, None
         if not self.filters.role_ok(job.title):
             return False, None
+        # Short links (vanshb03's lists): use the real address, so duplicate checks, the
+        # citizenship re-screen and the Discord post all see the company's own page.
+        if job.extra.get("short_url"):
+            job.url = await resolve_url(session, job.url)
 
         # Some boards (Workday) list multi-location jobs as "3 Locations": fetch the real list.
         if job.extra.get("needs_detail") and hasattr(module, "enrich"):

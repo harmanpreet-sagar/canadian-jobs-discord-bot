@@ -326,12 +326,12 @@ def term_started(term: str | None, today: date | None = None) -> bool:
 #
 # Titles that pass the level and role checks but aren't jobs a Canadian student or new grad
 # can take: UK apprenticeships (school-leaver schemes with residency rules), programmes for
-# returning interns only, PhD-only roles, and shift work.
+# returning interns only, PhD-only and MBA roles, and shift work.
 RX_NOT_FOR_US = re.compile(
     r"\bapprentice(ship)?s?\b|\bapprenti\b|"
     r"\breturning\s+interns?\b|\binterns?\s+returning\b|"
     r"\b\d{1,2}\s*(am|pm)\s*[-–]\s*\d{1,2}\s*(am|pm)\b|\b([a-d]|night|day|weekend|evening)\s+shift\b|"
-    r"\bph\.?\s?d\b|\bdoctoral\b|\bdoctorate\b", re.I)
+    r"\bph\.?\s?d\b|\bdoctoral\b|\bdoctorate\b|\bmba\b", re.I)
 # "PhD" is fine when undergraduates can apply too ("BS/MS/PhD").
 RX_UNDERGRAD_OK = re.compile(r"\b(bs|ba|b\.?sc?|bachelor'?s?|undergrad(uate)?)\b", re.I)
 # Seniority that only shows in the link: SimplifyJobs shortens "Full Stack Software

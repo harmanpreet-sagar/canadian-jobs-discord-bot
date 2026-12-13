@@ -38,7 +38,7 @@ def build_embed(job: Job, sponsorship: str | None) -> dict:
         "url": job.url,
         "color": COLORS.get(job.category, 0x95A5A6),
         "fields": fields,
-        "footer": {"text": f"via {SOURCE_LABEL.get(job.source, job.source.title())}"},
+        "footer": {"text": f"via {job.extra.get('via') or SOURCE_LABEL.get(job.source, job.source.title())}"},
     }
 
 

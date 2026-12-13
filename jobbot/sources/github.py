@@ -1,5 +1,8 @@
 """Community job lists on GitHub (SimplifyJobs format: .github/scripts/listings.json).
 
+Also reads vanshb03's lists, which use the same format but link through go.vansh.nyc short
+links; those jobs are marked so the bot looks up the real address before checking them.
+
 Config entry: {"name": "SimplifyJobs New Grad", "platform": "github", "category": "newgrad",
                "url": "https://raw.githubusercontent.com/SimplifyJobs/New-Grad-Positions/dev/.github/scripts/listings.json"}
 """
@@ -11,6 +14,7 @@ import aiohttp
 from ..models import USER_AGENT, FetchError, Job, RateLimited, parse_time
 
 NAME = "github"
+SHORT_LINK_HOSTS = ("go.vansh.nyc",)
 SPONSOR = {"Offers Sponsorship": "yes", "Does Not Offer Sponsorship": "no", "U.S. Citizenship is Required": "no"}
 
 _cache: dict[str, tuple[str, list[Job]]] = {}   # url -> (etag, jobs)
@@ -45,7 +49,9 @@ async def fetch(session, entry):
             source=NAME, company=j.get("company_name", "?"), job_id=str(j["id"]), title=j.get("title", ""),
             url=j.get("url", ""), locations=j.get("locations") or [],
             posted_at=parse_time(j.get("date_posted")), sponsorship=SPONSOR.get(j.get("sponsorship")),
-            extra={"forced_category": entry.get("category"), "term": terms[0] if terms else None},
+            extra={"forced_category": entry.get("category"), "term": terms[0] if terms else None,
+                   "via": entry.get("via"),
+                   "short_url": any(h in (j.get("url") or "") for h in SHORT_LINK_HOSTS)},
         ))
     _cache[url] = (etag, jobs)
     return jobs
